@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Application;
 use App\Models\JobPosting;
 use App\Models\User;
+use App\Services\MailService;
 use Illuminate\Http\Request;
 
 /**
@@ -80,6 +81,13 @@ class ApplicationController extends Controller
         $validated['applied_at'] = now();
 
         $app = Application::create($validated);
+
+        // Dispatch confirmation email via MailService -> Mailtrap OutService
+        $applicant = auth()->user();
+        $jobPosting = JobPosting::find($validated['job_posting_id']);
+        if ($applicant && $jobPosting) {
+            app(MailService::class)->sendApplicationReceivedEmail($applicant, $jobPosting);
+        }
 
         $redirectUrl = $request->input('redirect_to', '/applications');
         return redirect($redirectUrl)->with('success', 'İş başvurunuz başarıyla sisteme kaydedildi!');

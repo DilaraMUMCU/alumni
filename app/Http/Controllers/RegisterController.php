@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\OutServices\AbstractEmailIntelligenceService;
+use App\Services\MailService;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -73,6 +75,27 @@ class RegisterController extends Controller
 
         $validated = $request->validate($rules, $messages);
 
+        // Abstract Email Intelligence check (disposable & deliverability filtering)
+        $emailCheck = app(AbstractEmailIntelligenceService::class)->evaluate($validated['email']);
+        if ($emailCheck->shouldRejectRegistration()) {
+            $rejectMessage = $emailCheck->isDisposable === true
+                ? 'Geçici veya tek kullanımlık e-posta adresleri ile kayıt yapılamaz. Lütfen kalıcı bir e-posta adresi giriniz.'
+                : 'Girilen e-posta adresi teslim alınabilir görünmüyor. Lütfen geçerli bir e-posta adresi giriniz.';
+
+            if ($isApiRequest) {
+                return response()->json([
+                    'success'            => false,
+                    'message'            => $rejectMessage,
+                    'errors'             => ['email' => [$rejectMessage]],
+                    'email_intelligence' => $emailCheck->toArray(),
+                ], 422);
+            }
+
+            return back()
+                ->withInput($request->except(['password', 'password_confirmation']))
+                ->withErrors(['email' => $rejectMessage]);
+        }
+
         // Strictly force 'unverified' role for all first-time registrations
         $user = User::create([
             'name'            => trim($validated['name']),
@@ -87,6 +110,9 @@ class RegisterController extends Controller
             'skills'          => $validated['skills'] ?? null,
         ]);
 
+        // Dispatch onboarding welcome email via MailService -> Mailtrap OutService
+        $mailResult = app(MailService::class)->sendWelcomeEmail($user);
+
         if ($isApiRequest) {
             return response()->json([
                 'success'             => true,
@@ -94,6 +120,7 @@ class RegisterController extends Controller
                 'message'             => 'Account registered successfully with unverified status. Verification is pending.',
                 'assigned_role'       => User::ROLE_UNVERIFIED,
                 'verification_status' => 'pending',
+                'mail_dispatched'     => $mailResult['sent'] ?? false,
                 'data'                => $user->toArray(),
             ], 201);
         }
@@ -103,9 +130,13 @@ class RegisterController extends Controller
             $request->session()->regenerate();
         }
 
+        $mailNotice = ($mailResult['sent'] ?? false)
+            ? " Hoş geldiniz e-postası '{$user->email}' adresine gönderildi."
+            : '';
+
         return redirect('/users/' . $user->id)->with(
             'success',
-            "Kaydınız başarıyla oluşturuldu! İlk kez kayıt olduğunuz için hesabınız 'Doğrulanmamış' statüsüyle tanımlandı."
+            "Kaydınız başarıyla oluşturuldu! İlk kez kayıt olduğunuz için hesabınız 'Doğrulanmamış' statüsüyle tanımlandı." . $mailNotice
         );
     }
 

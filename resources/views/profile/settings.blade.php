@@ -151,7 +151,11 @@
         <!-- Left User Sidebar -->
         <aside class="profile-sidebar-card">
             <div style="text-align: center; padding-bottom: 18px; border-bottom: 1px solid var(--border-cream);">
-                <div class="profile-avatar-lg">{{ mb_substr($user->name, 0, 1) }}</div>
+                @if (!empty($user->avatar_url))
+                    <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid var(--iu-gold); margin: 0 auto 14px auto; display: block;">
+                @else
+                    <div class="profile-avatar-lg">{{ mb_substr($user->name, 0, 1) }}</div>
+                @endif
                 <h2 style="font-size: 19px; color: var(--iu-navy); margin-bottom: 4px;">{{ $user->name }}</h2>
                 <div style="font-size: 12.5px; color: var(--ink-secondary); margin-bottom: 10px;">{{ $user->email }}</div>
                 <span class="badge-pill {{ \App\Models\User::formatRoleBadgeClass($user->role) }}">
@@ -230,6 +234,40 @@
                     </div>
                 </div>
             @endif
+
+            <!-- Card 0: Profile Avatar Upload (Cloudinary) -->
+            <div class="settings-form-card">
+                <div style="border-bottom: 1px solid var(--border-cream); padding-bottom: 16px; margin-bottom: 20px;">
+                    <span class="badge-pill badge-gold" style="margin-bottom: 6px;">Cloudinary Medya Servisi</span>
+                    <h2 style="font-size: 21px; color: var(--iu-navy); margin: 0;">Profil Fotoğrafı</h2>
+                    <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
+                        Profil fotoğrafınız Cloudinary bulut ortamına otomatik optimize edilerek (`f_auto, q_auto`) yüklenir.
+                    </p>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    @if (!empty($user->avatar_url))
+                        <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--iu-gold); flex-shrink: 0;">
+                    @else
+                        <div class="profile-avatar-lg" style="margin: 0; flex-shrink: 0;">{{ mb_substr($user->name, 0, 1) }}</div>
+                    @endif
+
+                    <form action="/profile/avatar" method="POST" enctype="multipart/form-data" style="flex: 1; min-width: 240px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        @csrf
+                        <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp,image/gif" class="form-control" style="flex: 1; min-width: 200px;" required>
+                        <button type="submit" class="btn btn-primary btn-sm">Fotoğrafı Yükle</button>
+                    </form>
+
+                    @if (!empty($user->avatar_url))
+                        <form action="/profile/avatar" method="POST" style="margin: 0;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm">Kaldır</button>
+                        </form>
+                    @endif
+                </div>
+                <div class="form-help" style="margin-top: 10px;">JPG, PNG, WEBP veya GIF formatında en fazla 5 MB boyutunda görsel yükleyebilirsiniz.</div>
+            </div>
 
             <!-- Card 1: Personal & Academic Profile Settings -->
             <div class="settings-form-card">

@@ -50,6 +50,8 @@ class User extends Authenticatable
         'current_company',
         'job_title',
         'linkedin_url',
+        'avatar_url',
+        'avatar_public_id',
         'skills',
     ];
 
@@ -165,6 +167,7 @@ class User extends Authenticatable
                 ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
                 ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
                 ['label' => 'Duyurular', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
                 ['label' => 'Hakkımızda', 'url' => '/about', 'pattern' => 'about'],
             ];
         }
@@ -177,35 +180,35 @@ class User extends Authenticatable
                 ['label' => 'Admin Paneli', 'url' => '/admin', 'pattern' => 'admin*'],
                 ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
                 ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
-                ['label' => 'Başvurular', 'url' => '/applications', 'pattern' => 'applications*'],
                 ['label' => 'Duyurular', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             self::ROLE_ACADEMICS => [
                 ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
                 ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
                 ['label' => 'Duyurular & Etkinlikler', 'url' => '/announcements', 'pattern' => 'announcements*'],
-                ['label' => 'Hakkımızda', 'url' => '/about', 'pattern' => 'about'],
+                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             self::ROLE_ALUMNI => [
                 ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
                 ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
                 ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
                 ['label' => 'Başvurular', 'url' => '/applications', 'pattern' => 'applications*'],
-                ['label' => 'Duyurular', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             self::ROLE_STUDENT => [
                 ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
                 ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
                 ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
                 ['label' => 'Başvurularım', 'url' => '/applications?user_id=' . $user->id, 'pattern' => 'applications*'],
-                ['label' => 'Duyurular', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             // Default / Unverified new users
             default => [
                 ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
                 ['label' => 'Profilim', 'url' => '/users/' . $user->id, 'pattern' => 'users/' . $user->id . '*'],
                 ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
-                ['label' => 'Duyurular', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
                 ['label' => 'Hakkımızda', 'url' => '/about', 'pattern' => 'about'],
             ],
         };

@@ -11,6 +11,7 @@ use App\Http\Controllers\ApiJobPostingController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\ApiApplicationController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProfileController;
 use App\Http\SwaggerSpec;
@@ -68,12 +69,50 @@ Route::get('/about', function () {
     return view('about');
 });
 
+// Interactive Geoapify Event & Campus Map Page
+Route::get('/locations', function () {
+    return view('locations.index');
+})->name('locations.index');
+
 // 7. Adım: JSON Health Check rotası
 Route::get('/api/health', function () {
     return response()->json([
         'status' => 'ok',
     ]);
 });
+
+/* -------------------------------------------------------------------------- */
+/*       Geoapify Location Geocoding & Map Tile Proxy (Server-Only Key)       */
+/* -------------------------------------------------------------------------- */
+Route::get('/api/locations/geocode', function (Request $request, \App\Services\LocationService $locationService) {
+    $text = (string) $request->query('text', '');
+    $lang = (string) $request->query('lang', 'tr');
+    $data = $locationService->resolveEventLocation($text, $lang);
+
+    $status = $data['available']
+        ? 200
+        : match ($data['error_code'] ?? null) {
+            'invalid_input' => 422,
+            'auth_error'    => 401,
+            'rate_limited'  => 429,
+            default         => 503,
+        };
+
+    return response()->json($data, $status);
+})->name('api.locations.geocode');
+
+Route::get('/api/maps/tile/{style}/{z}/{x}/{y}.png', function (string $style, int $z, int $x, int $y, \App\Services\LocationService $locationService) {
+    $tile = $locationService->fetchMapTile($style, $z, $x, $y, false);
+
+    if (!$tile['ok']) {
+        return response()->json(['success' => false, 'error' => $tile['error']], $tile['status']);
+    }
+
+    return response($tile['body'], 200, [
+        'Content-Type'  => $tile['content_type'],
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->where(['z' => '[0-9]+', 'x' => '[0-9]+', 'y' => '[0-9]+'])->name('api.maps.tile');
 
 /* -------------------------------------------------------------------------- */
 /*       Auth Routes: Register ('unverified'), Login, Logout                  */
@@ -86,6 +125,16 @@ Route::post('/login', [RegisterController::class, 'login'])->name('login.submit'
 Route::post('/logout', [RegisterController::class, 'logout'])->middleware('auth.portal')->name('logout');
 
 /* -------------------------------------------------------------------------- */
+/*       Password Reset Routes (Dispatches Reset Link via Mailtrap)           */
+/* -------------------------------------------------------------------------- */
+Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
+Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
+Route::post('/api/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('api.password.email');
+Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->name('password.update');
+Route::post('/api/reset-password', [PasswordResetController::class, 'resetPassword'])->name('api.password.update');
+
+/* -------------------------------------------------------------------------- */
 /*       User-Specific Pages (Protected by auth.portal — Own Account Only)    */
 /* -------------------------------------------------------------------------- */
 Route::prefix('profile')->middleware('auth.portal')->name('profile.')->group(function () {
@@ -93,6 +142,8 @@ Route::prefix('profile')->middleware('auth.portal')->name('profile.')->group(fun
     Route::get('/settings', [ProfileController::class, 'settings'])->name('settings');
     Route::put('/settings', [ProfileController::class, 'updateProfile'])->name('settings.update');
     Route::patch('/password', [ProfileController::class, 'updatePassword'])->name('password.update');
+    Route::post('/avatar', [ProfileController::class, 'uploadAvatar'])->name('avatar.upload');
+    Route::delete('/avatar', [ProfileController::class, 'deleteAvatar'])->name('avatar.delete');
 });
 
 /* -------------------------------------------------------------------------- */
@@ -106,6 +157,7 @@ Route::prefix('admin')->middleware('role:admin')->name('admin.')->group(function
     Route::patch('/announcements/{id}/toggle', [AdminController::class, 'toggleAnnouncement'])->name('announcements.toggle');
     Route::delete('/announcements/{id}', [AdminController::class, 'deleteAnnouncement'])->name('announcements.delete');
     Route::delete('/job-postings/{id}', [AdminController::class, 'deleteJobPosting'])->name('jobs.delete');
+    Route::post('/mail/test', [AdminController::class, 'sendTestMail'])->name('mail.test');
 });
 
 /* -------------------------------------------------------------------------- */

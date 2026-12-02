@@ -6,6 +6,7 @@ use App\Models\Announcement;
 use App\Models\Application;
 use App\Models\JobPosting;
 use App\Models\User;
+use App\Services\MailService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -89,6 +90,11 @@ class AdminController extends Controller
         $oldRole = $user->role;
         $user->role = $validated['role'];
         $user->save();
+
+        // Notify user of role change / verification via Mailtrap
+        if ($oldRole !== $user->role) {
+            app(MailService::class)->sendRoleUpdatedEmail($user, $oldRole, $user->role);
+        }
 
         $newLabel = User::formatRoleLabel($user->role);
         $message = "Kullanıcı '{$user->name}' rolü '{$oldRole}' -> '{$newLabel}' ({$user->role}) olarak güncellendi.";
@@ -201,6 +207,32 @@ class AdminController extends Controller
         $announcement->delete();
 
         return $this->respond($request, true, "Duyuru '{$title}' (#{$id}) silindi.");
+    }
+
+    /**
+     * Send a test email through Mailtrap API from the Admin Panel (POST /admin/mail/test).
+     */
+    public function sendTestMail(Request $request, MailService $mailService)
+    {
+        $validated = $request->validate([
+            'to_email' => ['required', 'email', 'max:191'],
+            'to_name'  => ['nullable', 'string', 'max:191'],
+            'subject'  => ['nullable', 'string', 'max:200'],
+            'message'  => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $result = $mailService->sendTestEmail(
+            $validated['to_email'],
+            $validated['to_name'] ?? null,
+            $validated['subject'] ?? null,
+            $validated['message'] ?? null
+        );
+
+        $msg = $result['sent']
+            ? "Test e-postası Mailtrap ({$result['mode']}) üzerinden '{$validated['to_email']}' adresine gönderildi."
+            : 'E-posta gönderilemedi: ' . ($result['error'] ?? 'Bilinmeyen hata');
+
+        return $this->respond($request, (bool) $result['sent'], $msg, $result['sent'] ? 200 : 422, ['mail' => $result]);
     }
 
     /**

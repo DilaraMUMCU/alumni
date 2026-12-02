@@ -39,6 +39,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'register',
             'login',
             'logout',
+            'forgot-password',
+            'reset-password',
             'admin/*',
             'users',
             'users/*',

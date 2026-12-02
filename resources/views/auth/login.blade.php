@@ -30,7 +30,10 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="password">Şifre <span class="required">*</span></label>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                    <label class="form-label" for="password" style="margin: 0;">Şifre <span class="required">*</span></label>
+                    <a href="/forgot-password" style="font-size: 12.5px; font-weight: 600; color: var(--iu-crimson); text-decoration: none;">Şifremi Unuttum?</a>
+                </div>
                 <input
                     type="password"
                     id="password"

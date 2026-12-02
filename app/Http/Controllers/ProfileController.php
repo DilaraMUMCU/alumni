@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\ImageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -142,5 +143,63 @@ class ProfileController extends Controller
 
         return redirect('/profile/settings')
             ->with('success', 'Hesap şifreniz güvenli bir şekilde güncellendi.');
+    }
+
+    /**
+     * Upload or replace the authenticated user's profile avatar via Cloudinary (POST /profile/avatar).
+     */
+    public function uploadAvatar(Request $request, ImageService $imageService)
+    {
+        $request->validate([
+            'avatar' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
+        ], [
+            'avatar.required' => 'Lütfen yüklemek istediğiniz bir profil fotoğrafı seçiniz.',
+            'avatar.image'    => 'Seçilen dosya geçerli bir görsel olmalıdır.',
+            'avatar.mimes'    => 'Desteklenen görsel formatları: JPG, JPEG, PNG, WEBP veya GIF.',
+            'avatar.max'      => 'Profil fotoğrafı boyutu en fazla 5 MB olabilir.',
+        ]);
+
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $result = $imageService->uploadUserAvatar($user, $request->file('avatar'));
+
+        if ($request->wantsJson() || $request->isJson()) {
+            return response()->json([
+                'success' => (bool) ($result['uploaded'] ?? false),
+                'message' => ($result['uploaded'] ?? false)
+                    ? 'Profil fotoğrafınız Cloudinary üzerine başarıyla yüklendi.'
+                    : 'Görsel yüklenemedi: ' . ($result['error'] ?? 'Bilinmeyen hata'),
+                'data'    => $result,
+            ], ($result['uploaded'] ?? false) ? 200 : 422);
+        }
+
+        if (!($result['uploaded'] ?? false)) {
+            return redirect('/profile/settings')
+                ->with('error', 'Profil fotoğrafı yüklenemedi: ' . ($result['error'] ?? 'Lütfen Cloudinary ayarlarını kontrol ediniz.'));
+        }
+
+        return redirect('/profile/settings')
+            ->with('success', 'Profil fotoğrafınız Cloudinary üzerinden başarıyla güncellendi.');
+    }
+
+    /**
+     * Delete the authenticated user's profile avatar from Cloudinary (DELETE /profile/avatar).
+     */
+    public function deleteAvatar(Request $request, ImageService $imageService)
+    {
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $result = $imageService->deleteUserAvatar($user);
+
+        if ($request->wantsJson() || $request->isJson()) {
+            return response()->json([
+                'success' => (bool) ($result['deleted'] ?? false),
+                'message' => 'Profil fotoğrafınız kaldırıldı.',
+                'data'    => $result,
+            ]);
+        }
+
+        return redirect('/profile/settings')
+            ->with('success', 'Profil fotoğrafınız başarıyla kaldırıldı.');
     }
 }
