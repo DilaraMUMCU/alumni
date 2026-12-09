@@ -14,6 +14,7 @@ jobs:
   tests:
     name: PHPUnit & Syntax Check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -42,21 +43,95 @@ jobs:
           cp .env.example .env
           php artisan key:generate --force
 
-      - name: Check PHP syntax across app/ and routes/
+      - name: Check PHP syntax across app/, routes/, and config/
         run: |
           find app routes config -name "*.php" -print0 | xargs -0 -n1 php -l
 
       - name: Run PHPUnit test suite
         run: vendor/bin/phpunit --testdox
 
-  docker-build:
-    name: Verify Production Dockerfile
+  docker-gate:
+    name: Docker Build, DB Boot & /api/health Gate
     runs-on: ubuntu-latest
     needs: tests
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build production Docker image
-        run: docker build --no-cache=false -t alumni-ci-check:latest .
+      - name: 1. Build production Docker image
+        run: docker build -t alumni-ci-check:latest .
+
+      - name: 2. Start MySQL 8.0 test database
+        run: |
+          docker network create ci-net
+          docker run -d --name ci-mysql --network ci-net \
+            -e MYSQL_ROOT_PASSWORD=ci_root_password \
+            -e MYSQL_DATABASE=alumni \
+            -e MYSQL_USER=alumni_user \
+            -e MYSQL_PASSWORD=ci_secret_password \
+            mysql:8.0
+
+          echo "Waiting for MySQL to accept connections..."
+          for i in $(seq 1 45); do
+            if docker exec ci-mysql mysqladmin ping -h 127.0.0.1 -ualumni_user -pci_secret_password --silent; then
+              echo "MySQL is ready."
+              break
+            fi
+            sleep 2
+          done
+
+      - name: 3. Run the production image against MySQL
+        run: |
+          APP_KEY_VAL="base64:$(openssl rand -base64 32)"
+          docker run -d --name alumni-ci-app --network ci-net -p 8080:8080 \
+            -e PORT=8080 \
+            -e APP_NAME="Alumni CI Check" \
+            -e APP_ENV=production \
+            -e APP_DEBUG=false \
+            -e APP_URL=http://127.0.0.1:8080 \
+            -e APP_KEY="${APP_KEY_VAL}" \
+            -e ADMIN_EMAIL=ci-admin@alumni.edu \
+            -e DB_CONNECTION=mysql \
+            -e DB_HOST=ci-mysql \
+            -e DB_PORT=3306 \
+            -e DB_DATABASE=alumni \
+            -e DB_USERNAME=alumni_user \
+            -e DB_PASSWORD=ci_secret_password \
+            -e SESSION_DRIVER=file \
+            -e CACHE_STORE=file \
+            alumni-ci-check:latest
+
+      - name: 4. Verify /api/health returns HTTP 200 with live DB
+        run: |
+          echo "Waiting for container to finish migrate & boot..."
+          HEALTH_OK=false
+          for i in $(seq 1 30); do
+            HTTP_CODE=$(curl -sS -o /tmp/health.json -w "%{http_code}" http://127.0.0.1:8080/api/health || echo "000")
+            if [ "${HTTP_CODE}" = "200" ]; then
+              cat /tmp/health.json
+              echo ""
+              grep -q '"status":"ok"' /tmp/health.json
+              grep -q '"database":"connected"' /tmp/health.json
+              HEALTH_OK=true
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "${HEALTH_OK}" != "true" ]; then
+            echo "Health check failed! Container logs:"
+            docker logs alumni-ci-app
+            exit 1
+          fi
+
+          HOME_CODE=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/)
+          echo "Homepage HTTP status: ${HOME_CODE}"
+          [ "${HOME_CODE}" = "200" ]
+
+      - name: Cleanup CI containers
+        if: always()
+        run: |
+          docker rm -f alumni-ci-app ci-mysql 2>/dev/null || true
+          docker network rm ci-net 2>/dev/null || true

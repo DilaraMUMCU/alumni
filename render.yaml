@@ -1,0 +1,90 @@
+# Render Blueprint — Infrastructure as Code
+# Docs: https://render.com/docs/blueprint-spec
+# Database: External TiDB Cloud Serverless (MySQL 8.0 over TLS)
+
+services:
+  - type: web
+    name: alumni
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_NAME
+        value: "Istanbul Universitesi Mezun Portali"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_TIMEZONE
+        value: Europe/Istanbul
+      - key: APP_LOCALE
+        value: tr
+      - key: APP_URL
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+
+      # TiDB Cloud Serverless (MySQL 8.0 + TLS)
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_DATABASE
+        value: alumni
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MYSQL_ATTR_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+
+      # Session & Cache
+      - key: SESSION_DRIVER
+        value: file
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: SESSION_HTTP_ONLY
+        value: "true"
+      - key: SESSION_SAME_SITE
+        value: lax
+      - key: CACHE_STORE
+        value: file
+
+      # OutService 1: Mailtrap Live Sending API
+      - key: MAIL_MAILER
+        value: mailtrap
+      - key: MAILTRAP_USE_SANDBOX
+        value: "false"
+      - key: MAILTRAP_API_TOKEN
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: "Istanbul Universitesi Mezun Portali"
+
+      # OutService 2: Cloudinary Image Service
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: CLOUDINARY_UPLOAD_FOLDER
+        value: alumni
+
+      # OutService 3: Abstract Email Intelligence
+      - key: ABSTRACT_EMAIL_REPUTATION_API_KEY
+        sync: false
+
+      # OutService 4: Geoapify Geocoding & Map Tiles
+      - key: GEOAPIFY_API_KEY
+        sync: false

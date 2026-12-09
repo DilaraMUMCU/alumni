@@ -96,12 +96,18 @@ class RegisterController extends Controller
                 ->withErrors(['email' => $rejectMessage]);
         }
 
-        // Strictly force 'unverified' role for all first-time registrations
+        // Assign 'admin' if email matches ADMIN_EMAIL env var; otherwise strictly force 'unverified'
+        $normalizedEmail = strtolower(trim($validated['email']));
+        $configuredAdminEmail = strtolower(trim((string) config('app.admin_email', '')));
+        $assignedRole = ($configuredAdminEmail !== '' && $normalizedEmail === $configuredAdminEmail)
+            ? User::ROLE_ADMIN
+            : User::ROLE_UNVERIFIED;
+
         $user = User::create([
             'name'            => trim($validated['name']),
-            'email'           => strtolower(trim($validated['email'])),
+            'email'           => $normalizedEmail,
             'password'        => Hash::make($validated['password']),
-            'role'            => User::ROLE_UNVERIFIED,
+            'role'            => $assignedRole,
             'department'      => trim($validated['department']),
             'graduation_year' => $validated['graduation_year'] ?? null,
             'current_company' => !empty($validated['current_company']) ? trim($validated['current_company']) : null,

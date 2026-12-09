@@ -27,6 +27,9 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
     php artisan migrate --force || echo "[entrypoint] Warning: migrate skipped or DB not ready yet."
 fi
 
+# Ensure ADMIN_EMAIL user has admin role if configured
+php artisan app:ensure-admin || echo "[entrypoint] Warning: ensure-admin skipped."
+
 # Start PHP-FPM in background and Nginx in foreground
 php-fpm -D
 exec nginx -g "daemon off;"
