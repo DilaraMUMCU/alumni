@@ -221,9 +221,9 @@ Route::get('/job-postings', [JobPostingController::class, 'index'])->name('job-p
 Route::get('/job-postings/create', [JobPostingController::class, 'create'])->middleware('role:alumni,admin')->name('job-postings.create');
 Route::post('/job-postings', [JobPostingController::class, 'store'])->middleware('role:alumni,admin')->name('job-postings.store');
 Route::get('/job-postings/{id}', [JobPostingController::class, 'show'])->name('job-postings.show');
-Route::get('/job-postings/{id}/edit', [JobPostingController::class, 'edit'])->middleware('role:alumni,admin')->name('job-postings.edit');
-Route::put('/job-postings/{id}', [JobPostingController::class, 'update'])->middleware('role:alumni,admin')->name('job-postings.update');
-Route::delete('/job-postings/{id}', [JobPostingController::class, 'destroy'])->middleware('role:alumni,admin')->name('job-postings.destroy');
+Route::get('/job-postings/{id}/edit', [JobPostingController::class, 'edit'])->middleware('role:admin')->name('job-postings.edit');
+Route::put('/job-postings/{id}', [JobPostingController::class, 'update'])->middleware('role:admin')->name('job-postings.update');
+Route::delete('/job-postings/{id}', [JobPostingController::class, 'destroy'])->middleware('role:admin')->name('job-postings.destroy');
 
 /* -------------------------------------------------------------------------- */
 /*       Web Application Routes (ApplicationController - Web CRUD)            */

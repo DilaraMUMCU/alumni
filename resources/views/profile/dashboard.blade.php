@@ -104,7 +104,11 @@
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <span class="badge-pill badge-crimson">{{ $job->applications->count() }} Applications</span>
-                        <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+                        @if ($user->isAdmin())
+                            <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+                        @else
+                            <a href="/job-postings/{{ $job->id }}" class="btn btn-secondary btn-sm">View</a>
+                        @endif
                     </div>
                 </div>
             @empty

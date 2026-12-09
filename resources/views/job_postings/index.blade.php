@@ -141,10 +141,12 @@
                 </p>
             </div>
 
-            <a href="/job-postings/create" class="btn btn-primary btn-lg">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>+ Publish New Posting</span>
-            </a>
+            @if (auth()->check() && auth()->user()->canPublishJobs())
+                <a href="/job-postings/create" class="btn btn-primary btn-lg">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>+ Publish New Posting</span>
+                </a>
+            @endif
         </div>
     </div>
 
@@ -246,25 +248,29 @@
                         </a>
                     </div>
 
-                    <div style="display: flex; gap: 6px;">
-                        <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px;" title="Edit">
-                            Edit
-                        </a>
-                        <form action="/job-postings/{{ $job->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this job posting?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px;" title="Delete">
-                                Delete
-                            </button>
-                        </form>
-                    </div>
+                    @if (auth()->check() && auth()->user()->isAdmin())
+                        <div style="display: flex; gap: 6px;">
+                            <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px;" title="Edit">
+                                Edit
+                            </a>
+                            <form action="/job-postings/{{ $job->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this job posting?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px;" title="Delete">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    @endif
                 </div>
             </div>
         @empty
             <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--ink-secondary);">
                 <h4 style="font-size: 18px; color: var(--iu-navy); margin-bottom: 6px;">No Active Postings Found</h4>
                 <p style="font-size: 13.5px; margin-bottom: 16px;">No job postings match your search criteria.</p>
-                <a href="/job-postings/create" class="btn btn-primary btn-sm">+ Add New Posting</a>
+                @if (auth()->check() && auth()->user()->canPublishJobs())
+                    <a href="/job-postings/create" class="btn btn-primary btn-sm">+ Add New Posting</a>
+                @endif
             </div>
         @endforelse
     </div>

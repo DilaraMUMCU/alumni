@@ -88,18 +88,20 @@
             <span>Back to Job Postings</span>
         </a>
 
-        <div style="display: flex; gap: 8px;">
-            <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm">
-                Edit Posting
-            </a>
-            <form action="/job-postings/{{ $job->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this job posting?');">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger btn-sm">
-                    Delete Posting
-                </button>
-            </form>
-        </div>
+        @if (auth()->check() && auth()->user()->isAdmin())
+            <div style="display: flex; gap: 8px;">
+                <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm">
+                    Edit Posting
+                </a>
+                <form action="/job-postings/{{ $job->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this job posting?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Delete Posting
+                    </button>
+                </form>
+            </div>
+        @endif
     </div>
 
     <!-- Main Content Layout -->
@@ -220,18 +222,20 @@
                                 <span style="color: var(--ink-muted);">No CV attached</span>
                             @endif
 
-                            <!-- Quick Status Update Form -->
-                            <form action="/applications/{{ $app->id }}/status" method="POST" style="display: flex; align-items: center; gap: 6px; margin: 0;">
-                                @csrf
-                                @method('PATCH')
-                                <select name="status" class="form-select" style="padding: 4px 8px; font-size: 11px; width: auto;" onchange="this.form.submit();">
-                                    <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Pending</option>
-                                    <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>Reviewing</option>
-                                    <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Shortlisted</option>
-                                    <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Accepted</option>
-                                    <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Rejected</option>
-                                </select>
-                            </form>
+                            @if (auth()->check() && (auth()->user()->isAdmin() || auth()->user()->isAlumni()))
+                                <!-- Quick Status Update Form -->
+                                <form action="/applications/{{ $app->id }}/status" method="POST" style="display: flex; align-items: center; gap: 6px; margin: 0;">
+                                    @csrf
+                                    @method('PATCH')
+                                    <select name="status" class="form-select" style="padding: 4px 8px; font-size: 11px; width: auto;" onchange="this.form.submit();">
+                                        <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Pending</option>
+                                        <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>Reviewing</option>
+                                        <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Shortlisted</option>
+                                        <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Accepted</option>
+                                        <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Rejected</option>
+                                    </select>
+                                </form>
+                            @endif
                         </div>
                     </div>
                 @empty
