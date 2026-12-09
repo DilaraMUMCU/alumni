@@ -191,32 +191,6 @@
                     </li>
                 @endif
             </ul>
-
-            <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-cream);">
-                <div style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ink-secondary);">
-                    Role Permissions
-                </div>
-                <ul class="capability-list">
-                    <li class="capability-item">
-                        <span>Job Applications</span>
-                        <strong style="color: {{ $user->canApplyToJobs() ? 'var(--mint-success)' : 'var(--ink-muted)' }};">
-                            {{ $user->canApplyToJobs() ? 'Enabled' : 'Disabled' }}
-                        </strong>
-                    </li>
-                    <li class="capability-item">
-                        <span>Publish Job Postings</span>
-                        <strong style="color: {{ $user->canPublishJobs() ? 'var(--mint-success)' : 'var(--ink-muted)' }};">
-                            {{ $user->canPublishJobs() ? 'Enabled' : 'Disabled' }}
-                        </strong>
-                    </li>
-                    <li class="capability-item">
-                        <span>Create Events</span>
-                        <strong style="color: {{ $user->canCreateEvents() ? 'var(--mint-success)' : 'var(--ink-muted)' }};">
-                            {{ $user->canCreateEvents() ? 'Enabled' : 'Disabled' }}
-                        </strong>
-                    </li>
-                </ul>
-            </div>
         </aside>
 
         <!-- Right Settings Forms -->
@@ -229,19 +203,18 @@
                         <line x1="12" y1="16" x2="12.01" y2="16"></line>
                     </svg>
                     <div>
-                        <strong>Verification Pending (Unverified):</strong>
-                        You can update your profile details and password. Job applications and role-based permissions will be activated once verification is completed.
+                        <strong>Verification Pending:</strong>
+                        Your account is currently awaiting approval. Once verified, you will have full access to all portal features.
                     </div>
                 </div>
             @endif
 
-            <!-- Card 0: Profile Avatar Upload (Cloudinary) -->
+            <!-- Card 0: Profile Photo -->
             <div class="settings-form-card">
                 <div style="border-bottom: 1px solid var(--border-cream); padding-bottom: 16px; margin-bottom: 20px;">
-                    <span class="badge-pill badge-gold" style="margin-bottom: 6px;">Cloudinary Media Service</span>
                     <h2 style="font-size: 21px; color: var(--iu-navy); margin: 0;">Profile Photo</h2>
                     <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
-                        Your profile photo is uploaded to Cloudinary with automatic optimization (`f_auto, q_auto`).
+                        Upload or update the photo displayed on your profile.
                     </p>
                 </div>
 
@@ -272,7 +245,6 @@
             <!-- Card 1: Personal & Academic Profile Settings -->
             <div class="settings-form-card">
                 <div style="border-bottom: 1px solid var(--border-cream); padding-bottom: 16px; margin-bottom: 22px;">
-                    <span class="badge-pill badge-crimson" style="margin-bottom: 6px;">Personal Information</span>
                     <h1 style="font-size: 24px; color: var(--iu-navy); margin: 0;">Profile Settings</h1>
                     <p style="font-size: 13.5px; color: var(--ink-secondary); margin-top: 4px;">
                         Keep your contact, faculty, and career details up to date.
@@ -347,7 +319,6 @@
             <!-- Card 2: Password & Security Settings -->
             <div class="settings-form-card">
                 <div style="border-bottom: 1px solid var(--border-cream); padding-bottom: 16px; margin-bottom: 22px;">
-                    <span class="badge-pill badge-neutral" style="margin-bottom: 6px;">Account Security</span>
                     <h2 style="font-size: 21px; color: var(--iu-navy); margin: 0;">Update Password</h2>
                     <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
                         Set a strong password of at least 8 characters to protect your account.
