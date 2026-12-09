@@ -19,6 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Trust reverse proxies (Render, Railway, Cloudflare, Nginx SSL termination)
+        $middleware->trustProxies(at: '*');
+
         // 1. Logger Middleware (runs first on all requests to log to terminal)
         $middleware->prepend(LoggerMiddleware::class);
 

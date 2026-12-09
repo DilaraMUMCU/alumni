@@ -17,6 +17,7 @@ Built with modern web standards, this platform offers a secure, modular, and cus
 | [**`brand.md`**](brand.md) | **Brand Identity Guidelines** | İstanbul Üniversitesi brand identity, heritage colors (Crimson `#8A1538`, Navy `#0B1B3D`, Gold `#D4AF37`), typography, voice & tone, and mark guidelines. | [**Open `brand.md` ↗**](brand.md) |
 | [**`DESIGN.md`**](DESIGN.md) | **UI/UX Design System** | Synthesis of Refero benchmarks (Craft Docs, Superr, Officevibe): design tokens, typography scale, multi-layer diffuse shadows, pill ergonomics. | [**Open `DESIGN.md` ↗**](DESIGN.md) |
 | [**`ddd.md`**](ddd.md) | **Data Design Documentation (DDD)** | Entity-Relationship Diagrams (ERD), comprehensive Data Dictionary, MySQL 8.0 schema migrations, validation rules, and cache keys. | [**Open `ddd.md` ↗**](ddd.md) |
+| [**`DEPLOY.md`**](DEPLOY.md) | **Production Deployment Guide** | Pre-flight checklist, production `Dockerfile`, `docker-compose.prod.yml`, PaaS (Render/Railway) & VPS deployment steps. | [**Open `DEPLOY.md` ↗**](DEPLOY.md) |
 | [**`logs/error.logs`**](logs/error.logs) | **Error Telemetry & Incident Logs** | Dedicated real-time file persistence for 4xx/5xx errors with timestamps, client IP, route path, reasons, and stack coordinates. | [**View Error Logs ↗**](logs/error.logs) |
 | [**Swagger UI**](http://localhost:8000/api/swagger) | **Interactive API Documentation** | Browser-based interactive endpoint exploration and execution ("Try it out") for all RESTful API routes. | [**Launch Swagger ↗**](http://localhost:8000/api/swagger) |
 

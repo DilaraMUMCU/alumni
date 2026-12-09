@@ -74,11 +74,21 @@ Route::get('/locations', function () {
     return view('locations.index');
 })->name('locations.index');
 
-// 7. Adım: JSON Health Check rotası
+// 7. Adım: Production-Ready Health Check (App + Database)
 Route::get('/api/health', function () {
+    $dbOk = true;
+    try {
+        \Illuminate\Support\Facades\DB::connection()->getPdo();
+    } catch (\Throwable $e) {
+        $dbOk = false;
+    }
+
     return response()->json([
-        'status' => 'ok',
-    ]);
+        'status'    => $dbOk ? 'ok' : 'degraded',
+        'env'       => config('app.env'),
+        'database'  => $dbOk ? 'connected' : 'unreachable',
+        'timestamp' => now()->toIso8601String(),
+    ], $dbOk ? 200 : 503);
 });
 
 /* -------------------------------------------------------------------------- */
@@ -99,7 +109,7 @@ Route::get('/api/locations/geocode', function (Request $request, \App\Services\L
         };
 
     return response()->json($data, $status);
-})->name('api.locations.geocode');
+})->middleware('throttle:30,1')->name('api.locations.geocode');
 
 Route::get('/api/maps/tile/{style}/{z}/{x}/{y}.png', function (string $style, int $z, int $x, int $y, \App\Services\LocationService $locationService) {
     $tile = $locationService->fetchMapTile($style, $z, $x, $y, false);
@@ -118,21 +128,21 @@ Route::get('/api/maps/tile/{style}/{z}/{x}/{y}.png', function (string $style, in
 /*       Auth Routes: Register ('unverified'), Login, Logout                  */
 /* -------------------------------------------------------------------------- */
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
-Route::post('/api/register', [RegisterController::class, 'register'])->name('api.register');
+Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:10,1')->name('register.submit');
+Route::post('/api/register', [RegisterController::class, 'register'])->middleware('throttle:10,1')->name('api.register');
 Route::get('/login', [RegisterController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [RegisterController::class, 'login'])->name('login.submit');
+Route::post('/login', [RegisterController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
 Route::post('/logout', [RegisterController::class, 'logout'])->middleware('auth.portal')->name('logout');
 
 /* -------------------------------------------------------------------------- */
 /*       Password Reset Routes (Dispatches Reset Link via Mailtrap)           */
 /* -------------------------------------------------------------------------- */
 Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
-Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
-Route::post('/api/forgot-password', [PasswordResetController::class, 'sendResetLink'])->name('api.password.email');
+Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:10,1')->name('password.email');
+Route::post('/api/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:10,1')->name('api.password.email');
 Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
-Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->name('password.update');
-Route::post('/api/reset-password', [PasswordResetController::class, 'resetPassword'])->name('api.password.update');
+Route::post('/reset-password', [PasswordResetController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update');
+Route::post('/api/reset-password', [PasswordResetController::class, 'resetPassword'])->middleware('throttle:10,1')->name('api.password.update');
 
 /* -------------------------------------------------------------------------- */
 /*       User-Specific Pages (Protected by auth.portal — Own Account Only)    */
@@ -288,8 +298,9 @@ Route::get('/api/swagger', function (Request $request) {
     ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 });
 
-// 5xx Guardian Test Web Route
+// 5xx Guardian Test Web Route (disabled in production)
 Route::get('/test-500', function () {
+    abort_if(app()->isProduction(), 404);
     throw new \RuntimeException('Kritik sistem bileşeni yanıt vermedi: Veritabanı havuzu tükendi.');
 });
 
