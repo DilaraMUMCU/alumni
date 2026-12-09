@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 /**
  * UserController (Web Controller with View Layer)
@@ -53,8 +56,37 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        $payload = $request->except(['_token', '_method']);
-        $user = User::create($payload);
+        $validated = $request->validate([
+            'name'            => ['required', 'string', 'min:2', 'max:191'],
+            'email'           => ['required', 'string', 'email', 'max:191', 'unique:users,email'],
+            'role'            => ['required', 'string', Rule::in(['unverified', 'student', 'alumni', 'academics', 'admin'])],
+            'department'      => ['nullable', 'string', 'max:191'],
+            'graduation_year' => ['nullable', 'integer', 'min:1950', 'max:2035'],
+            'current_company' => ['nullable', 'string', 'max:191'],
+            'job_title'       => ['nullable', 'string', 'max:191'],
+            'linkedin_url'    => ['nullable', 'url', 'max:255'],
+            'skills'          => ['nullable'],
+        ], [
+            'name.required'           => 'Ad Soyad alanı zorunludur.',
+            'email.required'          => 'E-posta adresi zorunludur.',
+            'email.email'             => 'Lütfen geçerli bir e-posta adresi giriniz.',
+            'email.unique'            => 'Bu e-posta adresi sistemde zaten başka bir kullanıcıya kayıtlı.',
+            'role.in'                 => 'Seçilen üyelik rolü geçerli değildir.',
+            'graduation_year.integer' => 'Mezuniyet yılı geçerli bir sayı olmalıdır.',
+            'linkedin_url.url'        => 'LinkedIn adresi geçerli bir URL (https://...) olmalıdır.',
+        ]);
+
+        $user = User::create([
+            'name'            => trim($validated['name']),
+            'email'           => strtolower(trim($validated['email'])),
+            'role'            => $validated['role'],
+            'department'      => !empty($validated['department']) ? trim($validated['department']) : null,
+            'graduation_year' => $validated['graduation_year'] !== '' && isset($validated['graduation_year']) ? (int) $validated['graduation_year'] : null,
+            'current_company' => !empty($validated['current_company']) ? trim($validated['current_company']) : null,
+            'job_title'       => !empty($validated['job_title']) ? trim($validated['job_title']) : null,
+            'linkedin_url'    => !empty($validated['linkedin_url']) ? trim($validated['linkedin_url']) : null,
+            'skills'          => !empty($validated['skills']) ? $validated['skills'] : null,
+        ]);
 
         if ($request->wantsJson() || $request->isJson()) {
             return response()->json([
@@ -142,9 +174,43 @@ class UserController extends Controller
             return redirect('/users')->with('error', "Güncellenecek kullanıcı #{$id} bulunamadı.");
         }
 
-        $fullReplacement = $request->isMethod('PUT');
-        $payload = $request->except(['_token', '_method']);
-        $user->update($payload, $fullReplacement);
+        $validated = $request->validate([
+            'name'            => ['required', 'string', 'min:2', 'max:191'],
+            'email'           => ['required', 'string', 'email', 'max:191', Rule::unique('users', 'email')->ignore($user->id)],
+            'role'            => ['required', 'string', Rule::in(['unverified', 'student', 'alumni', 'academics', 'admin'])],
+            'department'      => ['nullable', 'string', 'max:191'],
+            'graduation_year' => ['nullable', 'integer', 'min:1950', 'max:2035'],
+            'current_company' => ['nullable', 'string', 'max:191'],
+            'job_title'       => ['nullable', 'string', 'max:191'],
+            'linkedin_url'    => ['nullable', 'url', 'max:255'],
+            'skills'          => ['nullable'],
+        ], [
+            'name.required'           => 'Ad Soyad alanı zorunludur.',
+            'email.required'          => 'E-posta adresi zorunludur.',
+            'email.email'             => 'Lütfen geçerli bir e-posta adresi giriniz.',
+            'email.unique'            => 'Bu e-posta adresi sistemde zaten başka bir kullanıcıya kayıtlı.',
+            'role.in'                 => 'Seçilen üyelik rolü geçerli değildir.',
+            'graduation_year.integer' => 'Mezuniyet yılı geçerli bir sayı olmalıdır.',
+            'graduation_year.min'     => 'Mezuniyet yılı 1950 veya sonrası olmalıdır.',
+            'graduation_year.max'     => 'Mezuniyet yılı 2035 veya öncesi olmalıdır.',
+            'linkedin_url.url'        => 'LinkedIn adresi geçerli bir URL (https://...) olmalıdır.',
+        ]);
+
+        $payload = [
+            'name'            => trim($validated['name']),
+            'email'           => strtolower(trim($validated['email'])),
+            'role'            => $validated['role'],
+            'department'      => !empty($validated['department']) ? trim($validated['department']) : null,
+            'graduation_year' => ($validated['graduation_year'] ?? null) !== null && $validated['graduation_year'] !== ''
+                ? (int) $validated['graduation_year']
+                : null,
+            'current_company' => !empty($validated['current_company']) ? trim($validated['current_company']) : null,
+            'job_title'       => !empty($validated['job_title']) ? trim($validated['job_title']) : null,
+            'linkedin_url'    => !empty($validated['linkedin_url']) ? trim($validated['linkedin_url']) : null,
+            'skills'          => !empty($validated['skills']) ? $validated['skills'] : null,
+        ];
+
+        $user->update($payload);
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -163,7 +229,27 @@ class UserController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        $deletedUser = User::deleteById($id);
+        if (Auth::check() && (string) Auth::id() === (string) $id) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Aktif oturum açtığınız kendi yönetici hesabınızı silemezsiniz.',
+                ], 422);
+            }
+            return redirect("/users/{$id}")->with('error', 'Aktif oturum açtığınız kendi yönetici hesabınızı silemezsiniz.');
+        }
+
+        try {
+            $deletedUser = User::deleteById($id);
+        } catch (QueryException $e) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Bu kullanıcıya bağlı ilan, başvuru veya etkinlik kayıtları olduğu için silinemedi.',
+                ], 409);
+            }
+            return redirect("/users/{$id}")->with('error', 'Bu kullanıcıya bağlı ilan, başvuru veya etkinlik kayıtları olduğu için silinemedi.');
+        }
 
         if (!$deletedUser) {
             if ($request->wantsJson()) {

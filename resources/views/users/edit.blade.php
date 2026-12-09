@@ -42,6 +42,17 @@
             </div>
         </div>
 
+        @if ($errors->any())
+            <div style="background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid var(--iu-crimson); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; color: #991B1B; font-size: 13.5px;">
+                <strong style="display: block; margin-bottom: 6px;">Lütfen aşağıdaki alanları kontrol ediniz:</strong>
+                <ul style="margin: 0; padding-left: 18px; line-height: 1.6;">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <form action="/users/{{ $uId }}" method="POST">
             @csrf
             @method('PUT')

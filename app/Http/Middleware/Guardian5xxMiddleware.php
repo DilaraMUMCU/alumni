@@ -64,14 +64,24 @@ class Guardian5xxMiddleware
                 : "Internal server error: " . class_basename($e) . " was thrown without a message.";
         }
 
-        // Production-safe error explanation
+        // Production-safe Turkish error explanations
         if ($e instanceof \Illuminate\Database\QueryException) {
-            return "A database operation error occurred while processing your request. Please try again later or contact system administration.";
+            $errorCode = (int) ($e->errorInfo[1] ?? 0);
+            if ($errorCode === 1062) {
+                return "Girdiğiniz bilgilerden biri (ör. e-posta adresi) sistemde zaten kayıtlı olduğu için işlem tamamlanamadı.";
+            }
+            if ($errorCode === 1451 || $errorCode === 1452) {
+                return "Bu kayıt başka kayıtlarla (ilan, başvuru veya etkinlik) ilişkili olduğu için işlem tamamlanamadı.";
+            }
+            if ($errorCode === 1366 || $errorCode === 1265) {
+                return "Girilen alanlardan biri beklenen veri biçimiyle uyuşmadığı için kayıt güncellenemedi. Lütfen form alanlarını kontrol ediniz.";
+            }
+            return "Veritabanı işlemi sırasında beklenmeyen bir hata oluştu. Lütfen girdiğiniz bilgileri kontrol edip tekrar deneyiniz.";
         }
 
-        return !empty($message)
+        return !empty($message) && config('app.debug')
             ? $message
-            : "An unexpected internal server error occurred while processing your request. Please check server logs for details.";
+            : "İsteğiniz işlenirken sunucu tarafında beklenmeyen bir hata oluştu. Lütfen tekrar deneyiniz.";
     }
 
     /**
@@ -81,18 +91,25 @@ class Guardian5xxMiddleware
     {
         $statusCode = $response->getStatusCode();
         $existingReason = null;
-        $content = $response->getContent();
+        $exception = property_exists($response, 'exception') ? $response->exception : null;
 
-        if ($content) {
-            $json = json_decode($content, true);
-            if (is_array($json)) {
-                $existingReason = $json['reason'] ?? $json['message'] ?? $json['error'] ?? null;
+        if ($exception instanceof Throwable) {
+            $existingReason = $this->resolveExceptionReason($exception);
+        }
+
+        if (!$existingReason) {
+            $content = $response->getContent();
+            if ($content) {
+                $json = json_decode($content, true);
+                if (is_array($json)) {
+                    $existingReason = $json['reason'] ?? $json['message'] ?? $json['error'] ?? null;
+                }
             }
         }
 
         $reason = $existingReason ?: $this->defaultStatusReason($statusCode);
 
-        return self::render5xx($request, $reason, $statusCode);
+        return self::render5xx($request, $reason, $statusCode, $exception instanceof Throwable ? $exception : null);
     }
 
     /**
@@ -101,12 +118,12 @@ class Guardian5xxMiddleware
     protected function defaultStatusReason(int $statusCode): string
     {
         return match ($statusCode) {
-            500 => "Internal Server Error: The server encountered an unexpected condition that prevented it from fulfilling the request.",
-            501 => "Not Implemented: The server does not support the functionality required to fulfill the request.",
-            502 => "Bad Gateway: The server received an invalid response from an upstream server.",
-            503 => "Service Unavailable: The server is currently unable to handle the request due to maintenance or overload.",
-            504 => "Gateway Timeout: The upstream server failed to send a timely response.",
-            default => "A server error occurred (HTTP {$statusCode}).",
+            500 => "İsteğiniz işlenirken sunucu tarafında beklenmeyen bir hata oluştu. Lütfen girdiğiniz bilgileri kontrol ederek tekrar deneyiniz.",
+            501 => "Bu işlem sunucu tarafından henüz desteklenmemektedir.",
+            502 => "Sunucu harici bir servisten geçerli bir yanıt alamadı. Lütfen kısa süre sonra tekrar deneyiniz.",
+            503 => "Sistem şu anda geçici olarak kullanılamıyor. Lütfen birkaç saniye sonra tekrar deneyiniz.",
+            504 => "Sunucu yanıt süresi aşıldı. Lütfen tekrar deneyiniz.",
+            default => "Beklenmeyen bir sunucu hatası oluştu (HTTP {$statusCode}).",
         };
     }
 
@@ -196,12 +213,12 @@ class Guardian5xxMiddleware
 </head>
 <body>
     <div class="card">
-        <div class="guardian-badge">🛡️ 5xx Guardian Middleware Active</div>
+        <div class="guardian-badge">Sunucu Hatası ({$statusCode})</div>
         <h1>{$statusCode}</h1>
-        <h2>Sunucu Hatası Oluştu</h2>
+        <h2>İşleminiz Tamamlanamadı</h2>
 
         <div class="reason-box">
-            <strong>Hata Sebebi (Reason):</strong>
+            <strong>Hata Açıklaması:</strong>
             {$reason}
         </div>
 
@@ -211,10 +228,9 @@ class Guardian5xxMiddleware
         </div>
 
         <div class="actions">
-            <a href="/" class="btn btn-primary">🏠 Ana Sayfa</a>
-            <a href="/users" class="btn btn-secondary">👥 Kullanıcılar</a>
-            <a href="/job-postings" class="btn btn-secondary">💼 İlanlar</a>
-            <a href="/api/swagger" class="btn btn-secondary" target="_blank">📜 Swagger API</a>
+            <a href="/" class="btn btn-primary">Ana Sayfa</a>
+            <a href="/users" class="btn btn-secondary">Kullanıcılar</a>
+            <a href="/job-postings" class="btn btn-secondary">İlanlar</a>
         </div>
     </div>
 </body>
