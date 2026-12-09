@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Yeni Üye Kaydı — İstanbul Üniversitesi Mezun ve Kariyer Portalı')
-@section('meta_description', 'İstanbul Üniversitesi Mezun ve Kariyer Portalı yeni kullanıcı kayıt sayfası.')
+@section('title', 'Create Account — Istanbul University Alumni Portal')
+@section('meta_description', 'New user registration page for the Istanbul University Alumni Portal.')
 
 @push('styles')
 <style>
@@ -255,38 +255,38 @@
         <!-- Institutional Onboarding Info Column -->
         <aside class="register-aside">
             <div class="register-aside-logo">
-                <img src="/images/iu-logo.svg" alt="İstanbul Üniversitesi Logo">
+                <img src="/images/iu-logo.svg" alt="Istanbul University Logo">
                 <div>
-                    <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.4px; color: #FFFFFF;">İSTANBUL ÜNİVERSİTESİ</div>
-                    <div style="font-size: 11.5px; color: var(--iu-gold); font-weight: 600;">Mezun ve Kariyer Portalı</div>
+                    <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.4px; color: #FFFFFF;">ISTANBUL UNIVERSITY</div>
+                    <div style="font-size: 11.5px; color: var(--iu-gold); font-weight: 600;">Alumni &amp; Career Portal</div>
                 </div>
             </div>
 
-            <h2>Kurumsal Ağa Katılın</h2>
+            <h2>Join the Institutional Network</h2>
             <p>
-                İstanbul Üniversitesi öğrenci, mezun ve akademisyen iletişim ekosistemine kayıt olarak kariyer fırsatlarını ve akademik duyuruları takip edebilirsiniz.
+                Register for the Istanbul University student, alumni, and faculty network to stay connected with career opportunities and academic announcements.
             </p>
 
             <ul class="onboarding-steps">
                 <li class="onboarding-step">
                     <span class="onboarding-step-num">1</span>
                     <div>
-                        <div class="onboarding-step-title">Hesap Oluşturma</div>
-                        <div class="onboarding-step-desc">Kimlik, iletişim ve fakülte/bölüm bilgilerinizi girerek ilk kaydınızı tamamlayın.</div>
+                        <div class="onboarding-step-title">Account Creation</div>
+                        <div class="onboarding-step-desc">Complete your initial registration by entering your identity, contact, and faculty/department details.</div>
                     </div>
                 </li>
                 <li class="onboarding-step">
                     <span class="onboarding-step-num">2</span>
                     <div>
-                        <div class="onboarding-step-title">Doğrulanmamış Başlangıç Statüsü</div>
-                        <div class="onboarding-step-desc">İlk kez kayıt olan kullanıcılar otomatik olarak <strong>Doğrulanmamış (unverified)</strong> rolü ile sisteme dahil olur.</div>
+                        <div class="onboarding-step-title">Initial Unverified Status</div>
+                        <div class="onboarding-step-desc">First-time users are automatically enrolled with the <strong>Unverified (unverified)</strong> role.</div>
                     </div>
                 </li>
                 <li class="onboarding-step">
                     <span class="onboarding-step-num">3</span>
                     <div>
-                        <div class="onboarding-step-title">Yetkilendirme Kapsamı</div>
-                        <div class="onboarding-step-desc">Doğrulama aşaması tamamlandığında öğrenci/mezun iş başvurusu veya akademisyen etkinlik oluşturma yetkileri tanımlanır.</div>
+                        <div class="onboarding-step-title">Role-Based Permissions</div>
+                        <div class="onboarding-step-desc">Once verification is completed, role-specific permissions such as student/alumni job applications or faculty event creation are enabled.</div>
                     </div>
                 </li>
             </ul>
@@ -295,9 +295,9 @@
         <!-- Main Registration Form Card -->
         <div class="register-card">
             <div style="border-bottom: 1px solid var(--border-cream); padding-bottom: 20px; margin-bottom: 22px;">
-                <span class="badge-pill badge-crimson" style="margin-bottom: 8px;">Yeni Kullanıcı Kaydı</span>
-                <h1 class="card-title" style="font-size: 28px; color: var(--iu-navy);">Üyelik Kayıt Formu</h1>
-                <p class="card-subtitle">Portalda ilk kez hesap oluşturmak için aşağıdaki bilgileri eksiksiz doldurunuz.</p>
+                <span class="badge-pill badge-crimson" style="margin-bottom: 8px;">New User Registration</span>
+                <h1 class="card-title" style="font-size: 28px; color: var(--iu-navy);">Membership Registration Form</h1>
+                <p class="card-subtitle">Please complete the information below to create your account on the portal.</p>
             </div>
 
             <!-- Unverified Role Information Banner -->
@@ -308,8 +308,8 @@
                     <line x1="12" y1="8" x2="12.01" y2="8"></line>
                 </svg>
                 <div>
-                    <strong>Bilgilendirme — Doğrulama Öncesi Başlangıç Rolü:</strong>
-                    Sistemi ilk kez kullanan yeni üyelerin hesapları güvenlik gereği <strong>Doğrulanmamış (unverified)</strong> rolüyle açılır. Bu aşamada profilinizi görüntüleyebilir ve güncelleyebilirsiniz; iş başvurusu yapma veya etkinlik oluşturma gibi rol bazlı yetkiler doğrulama sonrasında aktifleşir.
+                    <strong>Notice — Initial Role Pending Verification:</strong>
+                    For security purposes, new accounts are created with the <strong>Unverified (unverified)</strong> role. During this stage, you can view and update your profile; role-based permissions such as applying for jobs or creating events will be activated upon verification.
                 </div>
             </div>
 
@@ -318,19 +318,19 @@
 
                 <!-- Section 1: Account & Credentials -->
                 <div class="form-section-heading">
-                    <span>1. Hesap ve Kimlik Bilgileri</span>
-                    <span style="font-size: 11px; font-weight: 600; color: var(--ink-secondary); text-transform: none;">* Zorunlu Alanlar</span>
+                    <span>1. Account &amp; Identity Details</span>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--ink-secondary); text-transform: none;">* Required Fields</span>
                 </div>
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label class="form-label" for="name">Ad Soyad <span class="required">*</span></label>
+                        <label class="form-label" for="name">Full Name <span class="required">*</span></label>
                         <input
                             type="text"
                             id="name"
                             name="name"
                             class="form-control @error('name') is-invalid @enderror"
-                            placeholder="Örn: Zeynep Kaya"
+                            placeholder="e.g., Zeynep Kaya"
                             value="{{ old('name') }}"
                             required
                             autocomplete="name"
@@ -341,13 +341,13 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="email">E-posta Adresi <span class="required">*</span></label>
+                        <label class="form-label" for="email">Email Address <span class="required">*</span></label>
                         <input
                             type="email"
                             id="email"
                             name="email"
                             class="form-control @error('email') is-invalid @enderror"
-                            placeholder="ornek@ogr.iu.edu.tr veya @istanbul.edu.tr"
+                            placeholder="name@ogr.iu.edu.tr or @istanbul.edu.tr"
                             value="{{ old('email') }}"
                             required
                             autocomplete="email"
@@ -360,19 +360,19 @@
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label class="form-label" for="password">Şifre <span class="required">*</span></label>
+                        <label class="form-label" for="password">Password <span class="required">*</span></label>
                         <div class="password-input-wrap">
                             <input
                                 type="password"
                                 id="password"
                                 name="password"
                                 class="form-control @error('password') is-invalid @enderror"
-                                placeholder="En az 8 karakter"
+                                placeholder="At least 8 characters"
                                 required
                                 minlength="8"
                                 autocomplete="new-password"
                             >
-                            <button type="button" class="password-toggle-btn" data-target="password" aria-label="Şifreyi Göster/Gizle">
+                            <button type="button" class="password-toggle-btn" data-target="password" aria-label="Show/Hide Password">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                                     <circle cx="12" cy="12" r="3"></circle>
@@ -385,19 +385,19 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="password_confirmation">Şifre Tekrarı <span class="required">*</span></label>
+                        <label class="form-label" for="password_confirmation">Confirm Password <span class="required">*</span></label>
                         <div class="password-input-wrap">
                             <input
                                 type="password"
                                 id="password_confirmation"
                                 name="password_confirmation"
                                 class="form-control"
-                                placeholder="Şifrenizi tekrar giriniz"
+                                placeholder="Re-enter your password"
                                 required
                                 minlength="8"
                                 autocomplete="new-password"
                             >
-                            <button type="button" class="password-toggle-btn" data-target="password_confirmation" aria-label="Şifre Tekrarını Göster/Gizle">
+                            <button type="button" class="password-toggle-btn" data-target="password_confirmation" aria-label="Show/Hide Confirm Password">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                                     <circle cx="12" cy="12" r="3"></circle>
@@ -409,34 +409,34 @@
 
                 <!-- Section 2: Academic Information -->
                 <div class="form-section-heading">
-                    <span>2. Akademik Bilgiler</span>
+                    <span>2. Academic Information</span>
                 </div>
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label class="form-label" for="department">Fakülte / Bölüm <span class="required">*</span></label>
+                        <label class="form-label" for="department">Faculty / Department <span class="required">*</span></label>
                         <input
                             type="text"
                             id="department"
                             name="department"
                             list="iu-departments"
                             class="form-control @error('department') is-invalid @enderror"
-                            placeholder="Örn: Bilgisayar ve Bilişim Teknolojileri Fakültesi"
+                            placeholder="e.g., Faculty of Computer and Information Technologies"
                             value="{{ old('department') }}"
                             required
                         >
                         <datalist id="iu-departments">
-                            <option value="Bilgisayar Mühendisliği"></option>
-                            <option value="Hukuk Fakültesi"></option>
-                            <option value="İktisat Fakültesi"></option>
-                            <option value="İşletme Fakültesi"></option>
-                            <option value="İstanbul Tıp Fakültesi"></option>
-                            <option value="Edebiyat Fakültesi"></option>
-                            <option value="Fen Fakültesi"></option>
-                            <option value="İletişim Fakültesi"></option>
-                            <option value="Siyasal Bilgiler Fakültesi"></option>
-                            <option value="Eczacılık Fakültesi"></option>
-                            <option value="Diş Hekimliği Fakültesi"></option>
+                            <option value="Computer Engineering"></option>
+                            <option value="Faculty of Law"></option>
+                            <option value="Faculty of Economics"></option>
+                            <option value="School of Business"></option>
+                            <option value="Istanbul Faculty of Medicine"></option>
+                            <option value="Faculty of Letters"></option>
+                            <option value="Faculty of Science"></option>
+                            <option value="Faculty of Communication"></option>
+                            <option value="Faculty of Political Sciences"></option>
+                            <option value="Faculty of Pharmacy"></option>
+                            <option value="Faculty of Dentistry"></option>
                         </datalist>
                         @error('department')
                             <div class="field-error-msg">{{ $message }}</div>
@@ -444,18 +444,18 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="graduation_year">Mezuniyet / Tahmini Mezuniyet Yılı</label>
+                        <label class="form-label" for="graduation_year">Graduation / Expected Graduation Year</label>
                         <input
                             type="number"
                             id="graduation_year"
                             name="graduation_year"
                             class="form-control @error('graduation_year') is-invalid @enderror"
-                            placeholder="Örn: 2026"
+                            placeholder="e.g., 2026"
                             min="1950"
                             max="2035"
                             value="{{ old('graduation_year') }}"
                         >
-                        <div class="form-help">Akademik personel için boş bırakılabilir.</div>
+                        <div class="form-help">Optional for academic staff.</div>
                         @error('graduation_year')
                             <div class="field-error-msg">{{ $message }}</div>
                         @enderror
@@ -464,18 +464,18 @@
 
                 <!-- Section 3: Professional & Network Details -->
                 <div class="form-section-heading">
-                    <span>3. Profesyonel Profil Bilgileri (İsteğe Bağlı)</span>
+                    <span>3. Professional Profile Details (Optional)</span>
                 </div>
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label class="form-label" for="current_company">Çalıştığı Kurum / Şirket</label>
+                        <label class="form-label" for="current_company">Current Organization / Company</label>
                         <input
                             type="text"
                             id="current_company"
                             name="current_company"
                             class="form-control @error('current_company') is-invalid @enderror"
-                            placeholder="Örn: ASELSAN, TÜBİTAK veya İstanbul Üniversitesi"
+                            placeholder="e.g., ASELSAN, TUBITAK, or Istanbul University"
                             value="{{ old('current_company') }}"
                         >
                         @error('current_company')
@@ -484,13 +484,13 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="job_title">Mevcut Ünvan / Pozisyon</label>
+                        <label class="form-label" for="job_title">Current Title / Position</label>
                         <input
                             type="text"
                             id="job_title"
                             name="job_title"
                             class="form-control @error('job_title') is-invalid @enderror"
-                            placeholder="Örn: Yazılım Mühendisi, Stajyer, Araştırma Görevlisi"
+                            placeholder="e.g., Software Engineer, Intern, Research Assistant"
                             value="{{ old('job_title') }}"
                         >
                         @error('job_title')
@@ -501,13 +501,13 @@
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label class="form-label" for="linkedin_url">LinkedIn Profil Bağlantısı</label>
+                        <label class="form-label" for="linkedin_url">LinkedIn Profile URL</label>
                         <input
                             type="url"
                             id="linkedin_url"
                             name="linkedin_url"
                             class="form-control @error('linkedin_url') is-invalid @enderror"
-                            placeholder="https://linkedin.com/in/kullaniciadi"
+                            placeholder="https://linkedin.com/in/username"
                             value="{{ old('linkedin_url') }}"
                         >
                         @error('linkedin_url')
@@ -516,16 +516,16 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="skills">Yetenekler ve Uzmanlık Alanları</label>
+                        <label class="form-label" for="skills">Skills &amp; Areas of Expertise</label>
                         <input
                             type="text"
                             id="skills"
                             name="skills"
                             class="form-control @error('skills') is-invalid @enderror"
-                            placeholder="PHP, Laravel, Veri Analizi, Kamu Hukuku"
+                            placeholder="PHP, Laravel, Data Analysis, Public Law"
                             value="{{ old('skills') }}"
                         >
-                        <div class="form-help">Uzmanlık alanlarını virgül ile ayırarak yazabilirsiniz.</div>
+                        <div class="form-help">Separate multiple skills with commas.</div>
                         @error('skills')
                             <div class="field-error-msg">{{ $message }}</div>
                         @enderror
@@ -537,7 +537,7 @@
                     <label class="terms-box" for="terms">
                         <input type="checkbox" id="terms" name="terms" value="1" {{ old('terms') ? 'checked' : '' }} required>
                         <span>
-                            İstanbul Üniversitesi Mezun ve Kariyer Portalı üyelik koşullarını, kişisel verilerin korunması (KVKK) aydınlatma metnini okudum ve hesabımın başlangıçta <strong>Doğrulanmamış</strong> statüde oluşturulacağını kabul ediyorum. <span class="required">*</span>
+                            I have read the Istanbul University Alumni Portal membership terms and personal data protection (KVKK) privacy notice, and I accept that my account will initially be created with <strong>Unverified</strong> status. <span class="required">*</span>
                         </span>
                     </label>
                     @error('terms')
@@ -547,7 +547,7 @@
 
                 <!-- Actions -->
                 <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-cream);">
-                    <a href="/" class="btn btn-secondary">Ana Sayfaya Dön</a>
+                    <a href="/" class="btn btn-secondary">Back to Home</a>
                     <button type="submit" class="btn btn-primary btn-lg">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
                             <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -555,7 +555,7 @@
                             <line x1="20" y1="8" x2="20" y2="14"></line>
                             <line x1="23" y1="11" x2="17" y2="11"></line>
                         </svg>
-                        <span>Hesap Oluştur ve Kaydol</span>
+                        <span>Create Account &amp; Register</span>
                     </button>
                 </div>
             </form>

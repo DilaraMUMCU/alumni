@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', "{$job->title} — {$job->company} | Kariyer Kapısı")
-@section('meta_description', "{$job->company} tarafından yayınlanan {$job->title} ilanı detayları ve başvuru formu.")
+@section('title', "{$job->title} — {$job->company} | Career Portal — Istanbul University Alumni Portal")
+@section('meta_description', "Details and application form for {$job->title} posted by {$job->company}.")
 
 @push('styles')
 <style>
@@ -85,18 +85,18 @@
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
         <a href="/job-postings" class="btn btn-secondary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>İş İlanlarına Dön</span>
+            <span>Back to Job Postings</span>
         </a>
 
         <div style="display: flex; gap: 8px;">
             <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm">
-                İlanı Düzenle
+                Edit Posting
             </a>
-            <form action="/job-postings/{{ $job->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Bu ilan kalıcı olarak silinsin mi?');">
+            <form action="/job-postings/{{ $job->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this job posting?');">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-danger btn-sm">
-                    İlanı Sil
+                    Delete Posting
                 </button>
             </form>
         </div>
@@ -110,7 +110,7 @@
             <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
                 <div>
                     <span class="badge-pill {{ $job->employment_type === 'internship' ? 'badge-amber' : ($job->employment_type === 'part-time' ? 'badge-sapphire' : 'badge-crimson') }}" style="margin-bottom: 8px;">
-                        {{ $job->employment_type_label ?? ($job->employment_type === 'internship' ? 'Staj' : ($job->employment_type === 'part-time' ? 'Yarı Zamanlı' : 'Tam Zamanlı')) }}
+                        {{ $job->employment_type_label ?? ($job->employment_type === 'internship' ? 'Internship' : ($job->employment_type === 'part-time' ? 'Part-Time' : 'Full-Time')) }}
                     </span>
                     <h1 style="font-size: 28px; color: var(--iu-navy); margin-bottom: 4px;">
                         {{ $job->title }}
@@ -122,7 +122,7 @@
 
                 @if ($job->application_url)
                     <a href="{{ $job->application_url }}" target="_blank" rel="noopener" class="btn btn-sapphire">
-                        <span>Harici Başvuru Sayfası ↗</span>
+                        <span>External Application Page ↗</span>
                     </a>
                 @endif
             </div>
@@ -130,28 +130,28 @@
             <!-- Job Spec Matrix -->
             <div class="job-spec-grid">
                 <div class="job-spec-item">
-                    <div class="job-spec-label">Çalışma Şekli</div>
+                    <div class="job-spec-label">Employment Type</div>
                     <div class="job-spec-val">
-                        {{ $job->employment_type === 'internship' ? 'Staj' : ($job->employment_type === 'part-time' ? 'Yarı Zamanlı' : 'Tam Zamanlı') }}
+                        {{ $job->employment_type === 'internship' ? 'Internship' : ($job->employment_type === 'part-time' ? 'Part-Time' : 'Full-Time') }}
                     </div>
                 </div>
 
                 <div class="job-spec-item">
-                    <div class="job-spec-label">Lokasyon</div>
+                    <div class="job-spec-label">Location</div>
                     <div class="job-spec-val">{{ $job->location }}</div>
                 </div>
 
                 <div class="job-spec-item">
-                    <div class="job-spec-label">Son Başvuru Tarihi</div>
+                    <div class="job-spec-label">Application Deadline</div>
                     <div class="job-spec-val">
-                        {{ $job->deadline ? \Carbon\Carbon::parse($job->deadline)->format('d.m.Y') : 'Belirtilmedi' }}
+                        {{ $job->deadline ? \Carbon\Carbon::parse($job->deadline)->format('d.m.Y') : 'Not specified' }}
                     </div>
                 </div>
 
                 <div class="job-spec-item">
-                    <div class="job-spec-label">İlanı Yayınlayan</div>
+                    <div class="job-spec-label">Posted By</div>
                     <div class="job-spec-val">
-                        {{ $job->user ? $job->user->name : 'Kurumsal / Sistem' }}
+                        {{ $job->user ? $job->user->name : 'Institutional / System' }}
                     </div>
                 </div>
             </div>
@@ -159,7 +159,7 @@
             <!-- Description -->
             <div style="margin-top: 28px;">
                 <h3 style="font-family: var(--font-serif); font-size: 20px; color: var(--iu-navy); margin-bottom: 12px;">
-                    Pozisyon Detayı ve Aranan Nitelikler
+                    Position Details & Qualifications
                 </h3>
                 <div style="font-size: 14.5px; color: var(--ink-charcoal); line-height: 1.7; white-space: pre-line;">
                     {{ $job->description }}
@@ -170,10 +170,10 @@
             <div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border-cream);">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
                     <h3 style="font-family: var(--font-serif); font-size: 20px; color: var(--iu-navy);">
-                        Aday Başvuruları
+                        Candidate Applications
                     </h3>
                     <span class="badge-pill badge-neutral">
-                        {{ count($job->applications ?? []) }} Başvuru
+                        {{ count($job->applications ?? []) }} Applications
                     </span>
                 </div>
 
@@ -182,20 +182,20 @@
                         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px;">
                             <div>
                                 <div style="font-weight: 700; color: var(--iu-navy); font-size: 14.5px;">
-                                    {{ $app->user ? $app->user->name : 'Aday #' . $app->user_id }}
+                                    {{ $app->user ? $app->user->name : 'Candidate #' . $app->user_id }}
                                 </div>
                                 <div style="font-size: 12px; color: var(--ink-secondary);">
-                                    {{ $app->user ? $app->user->email : '' }} • Başvuru: {{ \Carbon\Carbon::parse($app->applied_at)->format('d.m.Y H:i') }}
+                                    {{ $app->user ? $app->user->email : '' }} • Applied: {{ \Carbon\Carbon::parse($app->applied_at)->format('d.m.Y H:i') }}
                                 </div>
                             </div>
 
                             @php
                                 $statusBadges = [
-                                    'pending'     => ['label' => 'Beklemede', 'class' => 'badge-amber'],
-                                    'reviewing'   => ['label' => 'İnceleniyor', 'class' => 'badge-sapphire'],
-                                    'shortlisted' => ['label' => 'Kısa Liste', 'class' => 'badge-gold'],
-                                    'accepted'    => ['label' => 'Kabul Edildi', 'class' => 'badge-success'],
-                                    'rejected'    => ['label' => 'Reddedildi', 'class' => 'badge-danger'],
+                                    'pending'     => ['label' => 'Pending', 'class' => 'badge-amber'],
+                                    'reviewing'   => ['label' => 'Reviewing', 'class' => 'badge-sapphire'],
+                                    'shortlisted' => ['label' => 'Shortlisted', 'class' => 'badge-gold'],
+                                    'accepted'    => ['label' => 'Accepted', 'class' => 'badge-success'],
+                                    'rejected'    => ['label' => 'Rejected', 'class' => 'badge-danger'],
                                 ];
                                 $sb = $statusBadges[$app->status] ?? ['label' => $app->status, 'class' => 'badge-neutral'];
                             @endphp
@@ -214,10 +214,10 @@
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 12px;">
                             @if ($app->resume_url)
                                 <a href="{{ $app->resume_url }}" target="_blank" rel="noopener" style="color: var(--academic-sapphire); font-weight: 600;">
-                                    Özgeçmiş Belgesi (CV) ↗
+                                    Resume / CV Document ↗
                                 </a>
                             @else
-                                <span style="color: var(--ink-muted);">CV eklenmemiş</span>
+                                <span style="color: var(--ink-muted);">No CV attached</span>
                             @endif
 
                             <!-- Quick Status Update Form -->
@@ -225,18 +225,18 @@
                                 @csrf
                                 @method('PATCH')
                                 <select name="status" class="form-select" style="padding: 4px 8px; font-size: 11px; width: auto;" onchange="this.form.submit();">
-                                    <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Beklemede</option>
-                                    <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>İnceleniyor</option>
-                                    <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Kısa Liste</option>
-                                    <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Kabul</option>
-                                    <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Reddet</option>
+                                    <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Pending</option>
+                                    <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>Reviewing</option>
+                                    <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Shortlisted</option>
+                                    <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Accepted</option>
+                                    <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Rejected</option>
                                 </select>
                             </form>
                         </div>
                     </div>
                 @empty
                     <div style="text-align: center; padding: 24px; color: var(--ink-secondary); font-size: 13.5px;">
-                        Bu ilana henüz aday başvurusu yapılmamıştır.
+                        No candidate applications have been submitted for this posting yet.
                     </div>
                 @endforelse
             </div>
@@ -246,8 +246,8 @@
         <aside class="card" style="padding: 28px; position: sticky; top: 100px;">
             <div class="card-header" style="margin-bottom: 16px;">
                 <div>
-                    <span class="badge-pill badge-crimson" style="font-size: 10.5px;">Hemen Başvur</span>
-                    <h3 class="card-title" style="font-size: 20px; margin-top: 4px;">Aday Başvuru Formu</h3>
+                    <span class="badge-pill badge-crimson" style="font-size: 10.5px;">Apply Now</span>
+                    <h3 class="card-title" style="font-size: 20px; margin-top: 4px;">Candidate Application Form</h3>
                 </div>
             </div>
 
@@ -259,7 +259,7 @@
                         <input type="hidden" name="redirect_to" value="/job-postings/{{ $job->id }}">
 
                         <div class="form-group">
-                            <label class="form-label">Başvuran Hesap</label>
+                            <label class="form-label">Applicant Account</label>
                             <div style="padding: 10px 14px; background: var(--canvas-tint); border: 1px solid var(--border-cream); border-radius: 10px;">
                                 <div style="font-weight: 700; color: var(--iu-navy); font-size: 13.5px;">{{ auth()->user()->name }}</div>
                                 <div style="font-size: 12px; color: var(--ink-secondary);">{{ auth()->user()->email }}</div>
@@ -267,37 +267,37 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="resume_url">Özgeçmiş / Portfolyo Bağlantısı</label>
-                            <input type="url" id="resume_url" name="resume_url" class="form-control" placeholder="https://drive.google.com/... veya LinkedIn" value="{{ old('resume_url') }}">
+                            <label class="form-label" for="resume_url">Resume / Portfolio URL</label>
+                            <input type="url" id="resume_url" name="resume_url" class="form-control" placeholder="https://drive.google.com/... or LinkedIn" value="{{ old('resume_url') }}">
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="cover_letter">Ön Yazı / Motivasyon Notu</label>
-                            <textarea id="cover_letter" name="cover_letter" class="form-control" rows="4" placeholder="Neden bu pozisyona uygun olduğunuzu ve deneyimlerinizi kısaca aktarınız...">{{ old('cover_letter') }}</textarea>
+                            <label class="form-label" for="cover_letter">Cover Letter / Motivation Note</label>
+                            <textarea id="cover_letter" name="cover_letter" class="form-control" rows="4" placeholder="Briefly explain why you are a strong fit for this position and highlight your experience...">{{ old('cover_letter') }}</textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            <span>Başvuruyu Tamamla</span>
+                            <span>Submit Application</span>
                         </button>
                     </form>
                 @elseif (auth()->user()->isUnverified())
                     <div style="padding: 16px; background: var(--canvas-tint); border: 1px solid var(--iu-gold-border); border-left: 4px solid var(--iu-gold); border-radius: 12px; font-size: 13px; line-height: 1.6; color: var(--ink-charcoal);">
-                        <strong>Hesabınız Doğrulanmamış:</strong> İş ve staj ilanlarına başvurabilmek için hesap doğrulama sürecinin tamamlanması gerekmektedir.
+                        <strong>Your Account Is Unverified:</strong> Account verification must be completed before you can apply to job and internship postings.
                     </div>
-                    <a href="/profile/settings" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: 14px;">Profil Ayarlarım</a>
+                    <a href="/profile/settings" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: 14px;">Profile Settings</a>
                 @else
                     <div style="padding: 16px; background: var(--canvas-tint); border: 1px solid var(--border-cream); border-radius: 12px; font-size: 13px; line-height: 1.6; color: var(--ink-charcoal);">
-                        Mevcut rolünüz (<strong>{{ \App\Models\User::formatRoleLabel(auth()->user()->role) }}</strong>) ile iş başvurusu yapılamaz. Başvurular yalnızca doğrulanmış <strong>Öğrenci</strong> ve <strong>Mezun</strong> hesaplarına açıktır.
+                        Job applications are not available for your current role (<strong>{{ \App\Models\User::formatRoleLabel(auth()->user()->role) }}</strong>). Applications are open only to verified <strong>Student</strong> and <strong>Alumni</strong> accounts.
                     </div>
                 @endif
             @else
                 <div style="padding: 16px; background: var(--canvas-tint); border: 1px solid var(--border-cream); border-radius: 12px; font-size: 13px; line-height: 1.6; color: var(--ink-charcoal); margin-bottom: 14px;">
-                    Bu pozisyona başvurabilmek için lütfen öğrenci veya mezun hesabınızla giriş yapınız.
+                    Please sign in with your student or alumni account to apply for this position.
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
-                    <a href="/login" class="btn btn-primary" style="width: 100%; justify-content: center;">Giriş Yap ve Başvur</a>
-                    <a href="/register" class="btn btn-secondary" style="width: 100%; justify-content: center;">Yeni Hesap Oluştur</a>
+                    <a href="/login" class="btn btn-primary" style="width: 100%; justify-content: center;">Sign In to Apply</a>
+                    <a href="/register" class="btn btn-secondary" style="width: 100%; justify-content: center;">Create New Account</a>
                 </div>
             @endauth
         </aside>

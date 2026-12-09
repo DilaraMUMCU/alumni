@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Kariyer Başvuruları Takip Paneli — İstanbul Üniversitesi')
-@section('meta_description', 'İstanbul Üniversitesi Kariyer Kapısı aday iş ve staj başvuruları değerlendirme ve takip paneli.')
+@section('title', 'Career Applications Tracking Panel — Istanbul University Alumni Portal')
+@section('meta_description', 'Review and track candidate job and internship applications on the Istanbul University Career Portal.')
 
 @push('styles')
 <style>
@@ -73,19 +73,19 @@
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
             <div>
                 <span class="badge-pill badge-mint" style="background: var(--mint-success-soft); color: #065F46; border: 1px solid var(--mint-success-border); margin-bottom: 8px;">
-                    Aday Başvuruları
+                    Candidate Applications
                 </span>
                 <h1 style="font-size: 36px; color: var(--iu-navy); margin-bottom: 8px;">
-                    İş ve Staj <em>Başvuru Takibi</em>
+                    Job & Internship <em>Application Tracking</em>
                 </h1>
                 <p style="color: var(--ink-secondary); max-width: 700px;">
-                    Yayınlanan pozisyonlara gelen aday başvurularını inceleyin, değerlendirme durumlarını yönetin.
+                    Review incoming candidate applications for published positions and manage their evaluation status.
                 </p>
             </div>
 
             <a href="/applications/create" class="btn btn-primary btn-lg">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>+ Yeni Başvuru Gönder</span>
+                <span>+ Submit New Application</span>
             </a>
         </div>
     </div>
@@ -94,22 +94,22 @@
     <div class="apps-controls-panel">
         <div class="filter-pills-bar" style="margin-bottom: 18px;">
             <a href="/applications" class="filter-pill {{ !request('status') ? 'active' : '' }}">
-                <span>Tüm Başvurular ({{ count($applications) }})</span>
+                <span>All Applications ({{ count($applications) }})</span>
             </a>
             <a href="/applications?status=pending" class="filter-pill {{ request('status') === 'pending' ? 'active' : '' }}">
-                <span>Beklemede</span>
+                <span>Pending</span>
             </a>
             <a href="/applications?status=reviewing" class="filter-pill {{ request('status') === 'reviewing' ? 'active' : '' }}">
-                <span>İnceleniyor</span>
+                <span>Reviewing</span>
             </a>
             <a href="/applications?status=shortlisted" class="filter-pill {{ request('status') === 'shortlisted' ? 'active' : '' }}">
-                <span>Kısa Liste</span>
+                <span>Shortlisted</span>
             </a>
             <a href="/applications?status=accepted" class="filter-pill {{ request('status') === 'accepted' ? 'active' : '' }}">
-                <span>Kabul</span>
+                <span>Accepted</span>
             </a>
             <a href="/applications?status=rejected" class="filter-pill {{ request('status') === 'rejected' ? 'active' : '' }}">
-                <span>Reddedildi</span>
+                <span>Rejected</span>
             </a>
         </div>
 
@@ -120,7 +120,7 @@
 
             <div style="flex: 1; min-width: 220px;">
                 <select name="job_posting_id" class="form-select" onchange="this.form.submit();">
-                    <option value="">Tüm İlanlara Göre Filtrele...</option>
+                    <option value="">Filter by All Postings...</option>
                     @foreach ($jobPostings as $jp)
                         <option value="{{ $jp->id }}" {{ request('job_posting_id') == $jp->id ? 'selected' : '' }}>
                             {{ $jp->title }} ({{ $jp->company }})
@@ -131,7 +131,7 @@
 
             <div style="flex: 1; min-width: 220px;">
                 <select name="user_id" class="form-select" onchange="this.form.submit();">
-                    <option value="">Adaya Göre Filtrele...</option>
+                    <option value="">Filter by Candidate...</option>
                     @foreach ($users as $u)
                         <option value="{{ $u->id }}" {{ request('user_id') == $u->id ? 'selected' : '' }}>
                             {{ $u->name }}
@@ -141,7 +141,7 @@
             </div>
 
             @if (request('status') || request('job_posting_id') || request('user_id'))
-                <a href="/applications" class="btn btn-secondary btn-sm">Filtreleri Temizle</a>
+                <a href="/applications" class="btn btn-secondary btn-sm">Clear Filters</a>
             @endif
         </form>
     </div>
@@ -152,23 +152,23 @@
             <table class="custom-table">
                 <thead>
                     <tr>
-                        <th>Aday (Mezun / Öğrenci)</th>
-                        <th>Başvurulan İlan & Kurum</th>
-                        <th>Özgeçmiş / Not</th>
-                        <th>Başvuru Tarihi</th>
-                        <th>Değerlendirme Durumu</th>
-                        <th style="text-align: right;">İşlemler</th>
+                        <th>Candidate (Alumni / Student)</th>
+                        <th>Applied Position & Organization</th>
+                        <th>Resume / Cover Note</th>
+                        <th>Application Date</th>
+                        <th>Review Status</th>
+                        <th style="text-align: right;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($applications as $app)
                         @php
                             $statusBadges = [
-                                'pending'     => ['label' => 'Beklemede', 'class' => 'badge-amber'],
-                                'reviewing'   => ['label' => 'İnceleniyor', 'class' => 'badge-sapphire'],
-                                'shortlisted' => ['label' => 'Kısa Liste', 'class' => 'badge-gold'],
-                                'accepted'    => ['label' => 'Kabul Edildi', 'class' => 'badge-success'],
-                                'rejected'    => ['label' => 'Reddedildi', 'class' => 'badge-danger'],
+                                'pending'     => ['label' => 'Pending', 'class' => 'badge-amber'],
+                                'reviewing'   => ['label' => 'Reviewing', 'class' => 'badge-sapphire'],
+                                'shortlisted' => ['label' => 'Shortlisted', 'class' => 'badge-gold'],
+                                'accepted'    => ['label' => 'Accepted', 'class' => 'badge-success'],
+                                'rejected'    => ['label' => 'Rejected', 'class' => 'badge-danger'],
                             ];
                             $sb = $statusBadges[$app->status] ?? ['label' => $app->status, 'class' => 'badge-neutral'];
                         @endphp
@@ -185,7 +185,7 @@
                                                     {{ $app->user->name }}
                                                 </a>
                                             @else
-                                                Aday #{{ $app->user_id }}
+                                                Candidate #{{ $app->user_id }}
                                             @endif
                                         </div>
                                         <div style="font-size: 12px; color: var(--ink-secondary);">
@@ -206,7 +206,7 @@
                                         {{ $app->jobPosting->company }} • {{ $app->jobPosting->location }}
                                     </div>
                                 @else
-                                    <span style="color: var(--ink-muted);">Silinmiş İlan #{{ $app->job_posting_id }}</span>
+                                    <span style="color: var(--ink-muted);">Removed Posting #{{ $app->job_posting_id }}</span>
                                 @endif
                             </td>
 
@@ -214,7 +214,7 @@
                                 @if ($app->resume_url)
                                     <div>
                                         <a href="{{ $app->resume_url }}" target="_blank" rel="noopener" style="color: var(--academic-sapphire); font-weight: 600; font-size: 12.5px;">
-                                            Özgeçmiş Belgesi ↗
+                                            Resume Document ↗
                                         </a>
                                     </div>
                                 @endif
@@ -242,25 +242,25 @@
                                         {{ $sb['label'] }}
                                     </span>
                                     <select name="status" class="form-select" style="padding: 4px 8px; font-size: 11px; width: auto;" onchange="this.form.submit();">
-                                        <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Beklemede</option>
-                                        <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>İnceleniyor</option>
-                                        <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Kısa Liste</option>
-                                        <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Kabul</option>
-                                        <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Reddet</option>
+                                        <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Pending</option>
+                                        <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>Reviewing</option>
+                                        <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Shortlisted</option>
+                                        <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Accepted</option>
+                                        <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Rejected</option>
                                     </select>
                                 </form>
                             </td>
 
                             <td style="text-align: right;">
                                 <div style="display: inline-flex; gap: 6px;">
-                                    <a href="/applications/{{ $app->id }}" class="btn btn-secondary btn-sm" style="padding: 5px 10px;" title="İncele">
-                                        İncele
+                                    <a href="/applications/{{ $app->id }}" class="btn btn-secondary btn-sm" style="padding: 5px 10px;" title="View">
+                                        View
                                     </a>
-                                    <form action="/applications/{{ $app->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Bu başvuru kaydı kalıcı olarak silinsin mi?');">
+                                    <form action="/applications/{{ $app->id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this application record?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px;" title="Sil">
-                                            Sil
+                                        <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px;" title="Delete">
+                                            Delete
                                         </button>
                                     </form>
                                 </div>
@@ -269,8 +269,8 @@
                     @empty
                         <tr>
                             <td colspan="6" style="text-align: center; padding: 48px; color: var(--ink-secondary);">
-                                <h4 style="font-size: 17px; color: var(--iu-navy); margin-bottom: 4px;">Başvuru Bulunamadı</h4>
-                                <p style="font-size: 13px;">Seçilen kriterlere uygun başvuru kaydı bulunmamaktadır.</p>
+                                <h4 style="font-size: 17px; color: var(--iu-navy); margin-bottom: 4px;">No Applications Found</h4>
+                                <p style="font-size: 13px;">No application records match the selected criteria.</p>
                             </td>
                         </tr>
                     @endforelse

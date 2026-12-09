@@ -19,8 +19,8 @@
     }
 @endphp
 
-@section('title', 'İstanbul Üniversitesi — Mezun ve Kariyer İletişim Ağı')
-@section('meta_description', '1453\'ten günümüze yarım binyılı aşan akademik mirasla İstanbul Üniversitesi mezunları ve öğrencileri arasında kesintisiz profesyonel köprü.')
+@section('title', 'Istanbul University Alumni Portal — Alumni & Career Network')
+@section('meta_description', 'With an academic heritage spanning over half a millennium since 1453, a seamless professional bridge between Istanbul University alumni and students.')
 
 @push('styles')
 <style>
@@ -421,28 +421,28 @@
     <section class="hero-section">
         <div class="hero-badge-container">
             <span class="hero-badge-dot"></span>
-            <span class="hero-badge-text">İstanbul Üniversitesi • 1453'ten Geleceğe</span>
+            <span class="hero-badge-text">Istanbul University • From 1453 to the Future</span>
         </div>
 
         <h1 class="hero-title">
-            Köklü bir geçmişten, <em>parlak bir kariyere</em> uzanan köprü.
+            A bridge from a storied heritage to a <em>bright career</em>.
         </h1>
 
         <p class="hero-subtitle">
-            Yarım binyıllık akademik mirasın gücüyle; mezunlarımızı, akademisyenlerimizi ve geleceğin lider öğrencilerini tek bir profesyonel ekosistemde buluşturuyoruz.
+            Backed by over half a millennium of academic excellence, we bring together our alumni, faculty members, and future student leaders in a single professional ecosystem.
         </p>
 
         <div class="hero-actions">
             <a href="/register" class="btn btn-primary btn-lg">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
-                <span>Mezun Ağına Katıl</span>
+                <span>Join the Alumni Network</span>
             </a>
             <a href="/job-postings" class="btn btn-sapphire btn-lg">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                <span>Kariyer Fırsatları</span>
+                <span>Career Opportunities</span>
             </a>
             <a href="/about" class="btn btn-secondary btn-lg">
-                <span>Tarihçe & Hakkımızda</span>
+                <span>History &amp; About Us</span>
             </a>
         </div>
     </section>
@@ -455,7 +455,7 @@
             </div>
             <div>
                 <div class="stat-num">{{ $stats['users_count'] ?? 0 }}</div>
-                <div class="stat-label">Kayıtlı Mezun & Öğrenci</div>
+                <div class="stat-label">Registered Alumni &amp; Students</div>
             </div>
         </div>
 
@@ -465,7 +465,7 @@
             </div>
             <div>
                 <div class="stat-num">{{ $stats['job_postings_count'] ?? 0 }}</div>
-                <div class="stat-label">Aktif İş & Staj İlanı</div>
+                <div class="stat-label">Active Jobs &amp; Internships</div>
             </div>
         </div>
 
@@ -475,7 +475,7 @@
             </div>
             <div>
                 <div class="stat-num">{{ $stats['applications_count'] ?? 0 }}</div>
-                <div class="stat-label">Aday Başvurusu</div>
+                <div class="stat-label">Candidate Applications</div>
             </div>
         </div>
 
@@ -485,7 +485,7 @@
             </div>
             <div>
                 <div class="stat-num">{{ $stats['announcements_count'] ?? 0 }}</div>
-                <div class="stat-label">Kurumsal Duyuru</div>
+                <div class="stat-label">Institutional Announcements</div>
             </div>
         </div>
     </section>
@@ -494,10 +494,10 @@
     <section style="margin-bottom: 70px;">
         <div class="section-header-row">
             <div>
-                <span class="section-tag">Platform Hizmetleri</span>
-                <h2 class="section-heading">Mezun Ekosistemi Modülleri</h2>
+                <span class="section-tag">Platform Services</span>
+                <h2 class="section-heading">Alumni Ecosystem Modules</h2>
             </div>
-            <a href="/about" class="btn btn-secondary btn-sm">Sistem Mimarisi ↗</a>
+            <a href="/about" class="btn btn-secondary btn-sm">System Architecture &nearr;</a>
         </div>
 
         <div class="modules-grid">
@@ -505,12 +505,12 @@
                 <div class="module-card-icon" style="background: var(--iu-crimson-soft); color: var(--iu-crimson);">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                 </div>
-                <h3 class="module-card-title">Mezun Rehberi</h3>
+                <h3 class="module-card-title">Alumni Directory</h3>
                 <p class="module-card-desc">
-                    Fakültelerden mezun binlerce meslektaşınızı keşfedin, sektör ve departman filtreleriyle mentorluk ve iş birliği bağları kurun.
+                    Discover thousands of fellow graduates across faculties, filter by industry and department, and build mentorship and collaboration ties.
                 </p>
                 <div class="module-card-link">
-                    <span>Rehberi İncele</span>
+                    <span>Explore Directory</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
@@ -519,12 +519,12 @@
                 <div class="module-card-icon" style="background: var(--academic-sapphire-soft); color: var(--academic-sapphire);">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                 </div>
-                <h3 class="module-card-title">Kariyer Kapısı</h3>
+                <h3 class="module-card-title">Career Gateway</h3>
                 <p class="module-card-desc">
-                    Mezun şirketleri ve kurumsal ortaklar tarafından açılan tam zamanlı pozisyonlar, yarı zamanlı işler ve staj ilanlarına doğrudan ulaşın.
+                    Access full-time positions, part-time roles, and internship postings shared directly by alumni-led organizations and institutional partners.
                 </p>
                 <div class="module-card-link" style="color: var(--academic-sapphire);">
-                    <span>İlanları Keşfet</span>
+                    <span>Browse Opportunities</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
@@ -533,12 +533,12 @@
                 <div class="module-card-icon" style="background: var(--mint-success-soft); color: #059669;">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 </div>
-                <h3 class="module-card-title">Başvuru Takibi</h3>
+                <h3 class="module-card-title">Application Tracking</h3>
                 <p class="module-card-desc">
-                    Başvuru yaptığınız ilanların değerlendirme süreçlerini, kısa liste ve kabul durumlarını şeffaf biçimde tek panelden yönetin.
+                    Transparently monitor the review progress, shortlist status, and acceptance updates of your job and internship applications in one dashboard.
                 </p>
                 <div class="module-card-link" style="color: #059669;">
-                    <span>Başvuru Paneli</span>
+                    <span>Applications Dashboard</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
@@ -547,12 +547,12 @@
                 <div class="module-card-icon" style="background: var(--iu-gold-soft); color: #B8860B;">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                 </div>
-                <h3 class="module-card-title">Üniversite Duyuruları</h3>
+                <h3 class="module-card-title">University Announcements</h3>
                 <p class="module-card-desc">
-                    Rektörlük ve fakültelerimizden mezuniyet buluşmaları, akademik konferanslar ve kariyer zirvelerine dair resmi haberleri anlık takip edin.
+                    Stay up to date with official news from the Rectorate and faculties covering alumni reunions, academic conferences, and career summits.
                 </p>
                 <div class="module-card-link" style="color: #B8860B;">
-                    <span>Duyuruları Gör</span>
+                    <span>View Announcements</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
@@ -565,10 +565,10 @@
         <div>
             <div class="section-header-row" style="margin-bottom: 20px;">
                 <div>
-                    <span class="section-tag">Kariyer Fırsatları</span>
-                    <h2 class="section-heading" style="font-size: 22px;">Son Yayınlanan İlanlar</h2>
+                    <span class="section-tag">Career Opportunities</span>
+                    <h2 class="section-heading" style="font-size: 22px;">Latest Job Postings</h2>
                 </div>
-                <a href="/job-postings" class="btn btn-secondary btn-sm">Tüm İlanlar ({{ $stats['job_postings_count'] ?? 0 }})</a>
+                <a href="/job-postings" class="btn btn-secondary btn-sm">All Postings ({{ $stats['job_postings_count'] ?? 0 }})</a>
             </div>
 
             <div class="item-list-container">
@@ -576,7 +576,7 @@
                     <a href="/job-postings/{{ $job->id }}" class="job-item-card">
                         <div style="display: flex; align-items: center; gap: 14px;">
                             <div style="width: 44px; height: 44px; border-radius: 10px; background: var(--canvas-tint); border: 1px solid var(--border-cream); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--iu-navy); font-size: 16px;">
-                                {{ mb_substr($job->company ?? 'İÜ', 0, 1) }}
+                                {{ mb_substr($job->company ?? 'IU', 0, 1) }}
                             </div>
                             <div>
                                 <h4 style="font-family: var(--font-sans); font-size: 15px; font-weight: 700; color: var(--iu-navy); margin-bottom: 2px;">
@@ -592,16 +592,16 @@
 
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <span class="badge-pill {{ $job->employment_type === 'internship' ? 'badge-amber' : ($job->employment_type === 'part-time' ? 'badge-sapphire' : 'badge-crimson') }}">
-                                {{ $job->employment_type_label ?? ($job->employment_type === 'internship' ? 'Staj' : ($job->employment_type === 'part-time' ? 'Yarı Zamanlı' : 'Tam Zamanlı')) }}
+                                {{ $job->employment_type_label ?? ($job->employment_type === 'internship' ? 'Internship' : ($job->employment_type === 'part-time' ? 'Part-Time' : 'Full-Time')) }}
                             </span>
-                            <span class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 12px;">Başvur ↗</span>
+                            <span class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 12px;">Apply &nearr;</span>
                         </div>
                     </a>
                 @empty
                     <div class="card" style="text-align: center; padding: 32px; color: var(--ink-secondary);">
-                        Henüz aktif bir kariyer ilanı bulunmamaktadır.
+                        There are no active career postings yet.
                         <div style="margin-top: 12px;">
-                            <a href="/job-postings/create" class="btn btn-primary btn-sm">+ İlk İlanı Yayınlayın</a>
+                            <a href="/job-postings/create" class="btn btn-primary btn-sm">+ Publish First Posting</a>
                         </div>
                     </div>
                 @endforelse
@@ -612,10 +612,10 @@
         <div>
             <div class="section-header-row" style="margin-bottom: 20px;">
                 <div>
-                    <span class="section-tag">Resmi İletişim</span>
-                    <h2 class="section-heading" style="font-size: 22px;">Önemli Duyurular</h2>
+                    <span class="section-tag">Official Communications</span>
+                    <h2 class="section-heading" style="font-size: 22px;">Key Announcements</h2>
                 </div>
-                <a href="/announcements" class="btn btn-secondary btn-sm">Tümü ({{ $stats['announcements_count'] ?? 0 }})</a>
+                <a href="/announcements" class="btn btn-secondary btn-sm">View All ({{ $stats['announcements_count'] ?? 0 }})</a>
             </div>
 
             <div class="item-list-container">
@@ -623,10 +623,10 @@
                     <a href="/announcements/{{ $announcement->id }}" class="announcement-item-card">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
                             <span class="badge-pill badge-gold">
-                                {{ $announcement->category ?? 'Genel' }}
+                                {{ $announcement->category ?? 'General' }}
                             </span>
                             <span style="font-size: 11.5px; color: var(--ink-secondary);">
-                                {{ $announcement->created_at ? \Carbon\Carbon::parse($announcement->created_at)->format('d.m.Y') : 'Güncel' }}
+                                {{ $announcement->created_at ? \Carbon\Carbon::parse($announcement->created_at)->format('d.m.Y') : 'Recent' }}
                             </span>
                         </div>
                         <h4 style="font-family: var(--font-serif); font-size: 16px; color: var(--iu-navy); margin-bottom: 6px; font-weight: 600;">
@@ -638,7 +638,7 @@
                     </a>
                 @empty
                     <div class="card" style="text-align: center; padding: 32px; color: var(--ink-secondary);">
-                        Henüz yayınlanmış bir duyuru bulunmamaktadır.
+                        No announcements have been published yet.
                     </div>
                 @endforelse
             </div>
@@ -649,10 +649,10 @@
     <section style="margin-bottom: 80px;">
         <div class="section-header-row">
             <div>
-                <span class="section-tag">Kariyer Başarıları</span>
-                <h2 class="section-heading">Öne Çıkan Mezunlarımız</h2>
+                <span class="section-tag">Career Achievements</span>
+                <h2 class="section-heading">Featured Alumni</h2>
             </div>
-            <a href="/users" class="btn btn-secondary btn-sm">Tüm Mezun Dizini ↗</a>
+            <a href="/users" class="btn btn-secondary btn-sm">Full Alumni Directory &nearr;</a>
         </div>
 
         <div class="alumni-spotlight-grid">
@@ -672,16 +672,16 @@
                     </div>
                     @if ($user->graduation_year)
                         <span class="badge-pill badge-neutral" style="font-size: 11px;">
-                            {{ $user->graduation_year }} Mezuniyeti
+                            Class of {{ $user->graduation_year }}
                         </span>
                     @endif
                     <div style="margin-top: 16px;">
-                        <a href="/users/{{ $user->id }}" class="btn btn-secondary btn-sm" style="width: 100%;">Profili İncele</a>
+                        <a href="/users/{{ $user->id }}" class="btn btn-secondary btn-sm" style="width: 100%;">View Profile</a>
                     </div>
                 </div>
             @empty
                 <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 32px; color: var(--ink-secondary);">
-                    Henüz kayıtlı mezun profili bulunmamaktadır.
+                    No registered alumni profiles found yet.
                 </div>
             @endforelse
         </div>
@@ -692,23 +692,23 @@
         <div>
             <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;">
                 <span class="badge-pill badge-gold" style="background: rgba(212, 175, 55, 0.2); color: var(--iu-gold); border-color: rgba(212, 175, 55, 0.4);">
-                    RESTful API & Swagger 3.0
+                    RESTful API &amp; Swagger 3.0
                 </span>
                 <span class="badge-pill" style="background: rgba(255, 255, 255, 0.1); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.2);">
-                    MySQL 8.0 & Docker
+                    MySQL 8.0 &amp; Docker
                 </span>
             </div>
-            <h3>Geliştiriciler ve Araştırmacılar İçin Açık Standartlar</h3>
+            <h3>Open Standards for Developers and Researchers</h3>
             <p>
-                Platformumuz, modern yazılım mimarisi ilkelerine uygun olarak tasarlanmıştır. Tüm mezun, iş ilanı ve duyuru verilerine OpenAPI 3.0 uyumlu Swagger dokümantasyonu üzerinden güvenle erişebilirsiniz.
+                Our platform is engineered in accordance with modern software architecture principles. Securely access alumni, job posting, and announcement data through our OpenAPI 3.0 compliant Swagger documentation.
             </p>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <a href="/api/swagger" class="btn btn-gold btn-lg">
-                <span>Swagger UI Dokümantasyonu ↗</span>
+                <span>Swagger UI Documentation &nearr;</span>
             </a>
             <a href="/DESIGN.md" target="_blank" class="btn btn-secondary btn-lg" style="background: rgba(255, 255, 255, 0.1); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.25);">
-                <span>DESIGN.md İncele</span>
+                <span>View DESIGN.md</span>
             </a>
         </div>
     </section>

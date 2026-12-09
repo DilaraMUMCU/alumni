@@ -67,13 +67,13 @@ class UserController extends Controller
             'linkedin_url'    => ['nullable', 'url', 'max:255'],
             'skills'          => ['nullable'],
         ], [
-            'name.required'           => 'Ad Soyad alanı zorunludur.',
-            'email.required'          => 'E-posta adresi zorunludur.',
-            'email.email'             => 'Lütfen geçerli bir e-posta adresi giriniz.',
-            'email.unique'            => 'Bu e-posta adresi sistemde zaten başka bir kullanıcıya kayıtlı.',
-            'role.in'                 => 'Seçilen üyelik rolü geçerli değildir.',
-            'graduation_year.integer' => 'Mezuniyet yılı geçerli bir sayı olmalıdır.',
-            'linkedin_url.url'        => 'LinkedIn adresi geçerli bir URL (https://...) olmalıdır.',
+            'name.required'           => 'Full name is required.',
+            'email.required'          => 'Email address is required.',
+            'email.email'             => 'Please enter a valid email address.',
+            'email.unique'            => 'This email address is already registered to another user.',
+            'role.in'                 => 'The selected membership role is invalid.',
+            'graduation_year.integer' => 'Graduation year must be a valid number.',
+            'linkedin_url.url'        => 'LinkedIn URL must be a valid URL (https://...).',
         ]);
 
         $user = User::create([
@@ -97,7 +97,7 @@ class UserController extends Controller
             ], 201);
         }
 
-        return redirect('/users')->with('success', "Kullanıcı '{$user->name}' başarıyla oluşturuldu ve listeye eklendi!");
+        return redirect('/users')->with('success', "User '{$user->name}' created and added to the directory successfully.");
     }
 
     /**
@@ -114,7 +114,7 @@ class UserController extends Controller
                     'message' => "User with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/users')->with('error', "ID #{$id} ile kayıtlı kullanıcı bulunamadı.");
+            return redirect('/users')->with('error', "User with ID #{$id} not found.");
         }
 
         if (view()->exists('users.show')) {
@@ -142,7 +142,7 @@ class UserController extends Controller
                     'message' => "User with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/users')->with('error', "Düzenlenecek kullanıcı #{$id} bulunamadı.");
+            return redirect('/users')->with('error', "User #{$id} to edit was not found.");
         }
 
         if (view()->exists('users.edit')) {
@@ -171,7 +171,7 @@ class UserController extends Controller
                     'message' => "User with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/users')->with('error', "Güncellenecek kullanıcı #{$id} bulunamadı.");
+            return redirect('/users')->with('error', "User #{$id} to update was not found.");
         }
 
         $validated = $request->validate([
@@ -185,15 +185,15 @@ class UserController extends Controller
             'linkedin_url'    => ['nullable', 'url', 'max:255'],
             'skills'          => ['nullable'],
         ], [
-            'name.required'           => 'Ad Soyad alanı zorunludur.',
-            'email.required'          => 'E-posta adresi zorunludur.',
-            'email.email'             => 'Lütfen geçerli bir e-posta adresi giriniz.',
-            'email.unique'            => 'Bu e-posta adresi sistemde zaten başka bir kullanıcıya kayıtlı.',
-            'role.in'                 => 'Seçilen üyelik rolü geçerli değildir.',
-            'graduation_year.integer' => 'Mezuniyet yılı geçerli bir sayı olmalıdır.',
-            'graduation_year.min'     => 'Mezuniyet yılı 1950 veya sonrası olmalıdır.',
-            'graduation_year.max'     => 'Mezuniyet yılı 2035 veya öncesi olmalıdır.',
-            'linkedin_url.url'        => 'LinkedIn adresi geçerli bir URL (https://...) olmalıdır.',
+            'name.required'           => 'Full name is required.',
+            'email.required'          => 'Email address is required.',
+            'email.email'             => 'Please enter a valid email address.',
+            'email.unique'            => 'This email address is already registered to another user.',
+            'role.in'                 => 'The selected membership role is invalid.',
+            'graduation_year.integer' => 'Graduation year must be a valid number.',
+            'graduation_year.min'     => 'Graduation year must be 1950 or later.',
+            'graduation_year.max'     => 'Graduation year must be 2035 or earlier.',
+            'linkedin_url.url'        => 'LinkedIn URL must be a valid URL (https://...).',
         ]);
 
         $payload = [
@@ -221,7 +221,7 @@ class UserController extends Controller
             ]);
         }
 
-        return redirect("/users/{$id}")->with('success', "Kullanıcı #{$id} ({$user->name}) başarıyla güncellendi!");
+        return redirect("/users/{$id}")->with('success', "User #{$id} ({$user->name}) updated successfully.");
     }
 
     /**
@@ -233,10 +233,10 @@ class UserController extends Controller
             if ($request->wantsJson()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Aktif oturum açtığınız kendi yönetici hesabınızı silemezsiniz.',
+                    'message' => 'You cannot delete your own currently signed-in administrator account.',
                 ], 422);
             }
-            return redirect("/users/{$id}")->with('error', 'Aktif oturum açtığınız kendi yönetici hesabınızı silemezsiniz.');
+            return redirect("/users/{$id}")->with('error', 'You cannot delete your own currently signed-in administrator account.');
         }
 
         try {
@@ -245,10 +245,10 @@ class UserController extends Controller
             if ($request->wantsJson()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Bu kullanıcıya bağlı ilan, başvuru veya etkinlik kayıtları olduğu için silinemedi.',
+                    'message' => 'This user cannot be deleted because they have associated job postings, applications, or event records.',
                 ], 409);
             }
-            return redirect("/users/{$id}")->with('error', 'Bu kullanıcıya bağlı ilan, başvuru veya etkinlik kayıtları olduğu için silinemedi.');
+            return redirect("/users/{$id}")->with('error', 'This user cannot be deleted because they have associated job postings, applications, or event records.');
         }
 
         if (!$deletedUser) {
@@ -258,7 +258,7 @@ class UserController extends Controller
                     'message' => "User with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/users')->with('error', "Silinecek kullanıcı #{$id} bulunamadı.");
+            return redirect('/users')->with('error', "User #{$id} to delete was not found.");
         }
 
         if ($request->wantsJson()) {
@@ -270,6 +270,6 @@ class UserController extends Controller
             ]);
         }
 
-        return redirect('/users')->with('success', "Kullanıcı #{$id} ({$deletedUser->name}) başarıyla sistemden silindi!");
+        return redirect('/users')->with('success', "User #{$id} ({$deletedUser->name}) deleted from the system successfully.");
     }
 }

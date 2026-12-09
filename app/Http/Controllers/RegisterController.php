@@ -28,7 +28,7 @@ class RegisterController extends Controller
     {
         if (Auth::check()) {
             return redirect('/users/' . Auth::id())
-                ->with('warning', 'Zaten aktif bir oturumunuz bulunmaktadır.');
+                ->with('warning', 'You already have an active session.');
         }
 
         return view('auth.register');
@@ -57,20 +57,20 @@ class RegisterController extends Controller
         ];
 
         $messages = [
-            'name.required'           => 'Ad Soyad alanı zorunludur.',
-            'name.min'                => 'Ad Soyad en az 2 karakter olmalıdır.',
-            'email.required'          => 'E-posta adresi zorunludur.',
-            'email.email'             => 'Lütfen geçerli bir e-posta adresi giriniz.',
-            'email.unique'            => 'Bu e-posta adresi ile sistemde zaten kayıtlı bir hesap bulunmaktadır.',
-            'password.required'       => 'Şifre alanı zorunludur.',
-            'password.min'            => 'Şifreniz güvenlik gereği en az 8 karakter olmalıdır.',
-            'password.confirmed'      => 'Girdiğiniz şifre ve şifre tekrarı birbiriyle eşleşmiyor.',
-            'department.required'     => 'Fakülte / Bölüm bilgisi zorunludur.',
-            'graduation_year.integer' => 'Mezuniyet yılı geçerli bir yıl olmalıdır.',
-            'graduation_year.min'     => 'Mezuniyet yılı 1950 veya sonrası olmalıdır.',
-            'graduation_year.max'     => 'Mezuniyet yılı 2035 veya öncesi olmalıdır.',
-            'linkedin_url.url'        => 'Lütfen geçerli bir LinkedIn profil bağlantısı (https://...) giriniz.',
-            'terms.accepted'          => 'Kayıt olabilmek için üyelik koşullarını ve aydınlatma metnini onaylamanız gerekmektedir.',
+            'name.required'           => 'Full name is required.',
+            'name.min'                => 'Full name must be at least 2 characters long.',
+            'email.required'          => 'Email address is required.',
+            'email.email'             => 'Please enter a valid email address.',
+            'email.unique'            => 'An account with this email address is already registered.',
+            'password.required'       => 'Password is required.',
+            'password.min'            => 'For security, your password must be at least 8 characters long.',
+            'password.confirmed'      => 'Password and password confirmation do not match.',
+            'department.required'     => 'Faculty / Department is required.',
+            'graduation_year.integer' => 'Graduation year must be a valid year.',
+            'graduation_year.min'     => 'Graduation year must be 1950 or later.',
+            'graduation_year.max'     => 'Graduation year must be 2035 or earlier.',
+            'linkedin_url.url'        => 'Please enter a valid LinkedIn profile URL (https://...).',
+            'terms.accepted'          => 'You must accept the membership terms and privacy notice to register.',
         ];
 
         $validated = $request->validate($rules, $messages);
@@ -79,8 +79,8 @@ class RegisterController extends Controller
         $emailCheck = app(AbstractEmailIntelligenceService::class)->evaluate($validated['email']);
         if ($emailCheck->shouldRejectRegistration()) {
             $rejectMessage = $emailCheck->isDisposable === true
-                ? 'Geçici veya tek kullanımlık e-posta adresleri ile kayıt yapılamaz. Lütfen kalıcı bir e-posta adresi giriniz.'
-                : 'Girilen e-posta adresi teslim alınabilir görünmüyor. Lütfen geçerli bir e-posta adresi giriniz.';
+                ? 'Temporary or disposable email addresses cannot be used for registration. Please provide a permanent email address.'
+                : 'The provided email address does not appear to be deliverable. Please enter a valid email address.';
 
             if ($isApiRequest) {
                 return response()->json([
@@ -137,12 +137,12 @@ class RegisterController extends Controller
         }
 
         $mailNotice = ($mailResult['sent'] ?? false)
-            ? " Hoş geldiniz e-postası '{$user->email}' adresine gönderildi."
+            ? " A welcome email has been sent to '{$user->email}'."
             : '';
 
         return redirect('/users/' . $user->id)->with(
             'success',
-            "Kaydınız başarıyla oluşturuldu! İlk kez kayıt olduğunuz için hesabınız 'Doğrulanmamış' statüsüyle tanımlandı." . $mailNotice
+            "Your account has been created successfully. As a newly registered member, your account is currently set to 'Unverified' status." . $mailNotice
         );
     }
 
@@ -169,9 +169,9 @@ class RegisterController extends Controller
             'email'    => ['required', 'email'],
             'password' => ['required', 'string'],
         ], [
-            'email.required'    => 'E-posta adresi zorunludur.',
-            'email.email'       => 'Geçerli bir e-posta adresi giriniz.',
-            'password.required' => 'Şifre alanı zorunludur.',
+            'email.required'    => 'Email address is required.',
+            'email.email'       => 'Please enter a valid email address.',
+            'password.required' => 'Password is required.',
         ]);
 
         $email = strtolower(trim($credentials['email']));
@@ -195,11 +195,11 @@ class RegisterController extends Controller
 
             if ($user->isAdmin()) {
                 return redirect()->intended('/admin')
-                    ->with('success', "Hoş geldiniz, {$user->name}. Yönetim paneline yönlendirildiniz.");
+                    ->with('success', "Welcome back, {$user->name}. You have been redirected to the Admin Panel.");
             }
 
             return redirect()->intended('/users/' . $user->id)
-                ->with('success', "Hoş geldiniz, {$user->name}.");
+                ->with('success', "Welcome back, {$user->name}.");
         }
 
         if ($request->wantsJson() || $request->isJson()) {
@@ -211,7 +211,7 @@ class RegisterController extends Controller
 
         return back()
             ->withInput($request->only('email'))
-            ->with('error', 'E-posta adresi veya şifre hatalı.');
+            ->with('error', 'Invalid email address or password.');
     }
 
     /**
@@ -233,7 +233,7 @@ class RegisterController extends Controller
             ]);
         }
 
-        return redirect('/')->with('success', 'Oturumunuz güvenli bir şekilde sonlandırıldı.');
+        return redirect('/')->with('success', 'You have been signed out securely.');
     }
 
     /**

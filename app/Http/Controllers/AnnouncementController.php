@@ -60,12 +60,12 @@ class AnnouncementController extends Controller
             return response()->json([
                 'success' => true,
                 'source'  => 'AnnouncementController@store',
-                'message' => 'Duyuru başarıyla oluşturuldu!',
+                'message' => 'Announcement created successfully.',
                 'data'    => $announcement->toArray(),
             ], 201);
         }
 
-        return redirect('/announcements')->with('success', "Duyuru '{$announcement->title}' başarıyla yayınlandı!");
+        return redirect('/announcements')->with('success', "Announcement '{$announcement->title}' published successfully.");
     }
 
     /**
@@ -82,7 +82,7 @@ class AnnouncementController extends Controller
                     'message' => "Announcement with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/announcements')->with('error', "ID #{$id} ile kayıtlı duyuru bulunamadı.");
+            return redirect('/announcements')->with('error', "Announcement with ID #{$id} not found.");
         }
 
         if (view()->exists('announcements.show')) {
@@ -110,7 +110,7 @@ class AnnouncementController extends Controller
                     'message' => "Announcement with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/announcements')->with('error', "Düzenlenecek duyuru #{$id} bulunamadı.");
+            return redirect('/announcements')->with('error', "Announcement #{$id} to edit was not found.");
         }
 
         if (view()->exists('announcements.edit')) {
@@ -139,7 +139,7 @@ class AnnouncementController extends Controller
                     'message' => "Announcement with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/announcements')->with('error', "Güncellenecek duyuru #{$id} bulunamadı.");
+            return redirect('/announcements')->with('error', "Announcement #{$id} to update was not found.");
         }
 
         $fullReplacement = $request->isMethod('PUT');
@@ -155,7 +155,7 @@ class AnnouncementController extends Controller
             ]);
         }
 
-        return redirect("/announcements/{$id}")->with('success', "Duyuru #{$id} ({$announcement->title}) başarıyla güncellendi!");
+        return redirect("/announcements/{$id}")->with('success', "Announcement #{$id} ({$announcement->title}) updated successfully.");
     }
 
     /**
@@ -172,7 +172,7 @@ class AnnouncementController extends Controller
                     'message' => "Announcement with ID {$id} not found.",
                 ], 404);
             }
-            return redirect('/announcements')->with('error', "Silinecek duyuru #{$id} bulunamadı.");
+            return redirect('/announcements')->with('error', "Announcement #{$id} to delete was not found.");
         }
 
         if ($request->wantsJson()) {
@@ -184,6 +184,6 @@ class AnnouncementController extends Controller
             ]);
         }
 
-        return redirect('/announcements')->with('success', "Duyuru #{$id} ({$deleted->title}) sistemden silindi!");
+        return redirect('/announcements')->with('success', "Announcement #{$id} ({$deleted->title}) deleted from the system.");
     }
 }

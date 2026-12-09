@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RESTful API & Swagger Dokümantasyonu — İstanbul Üniversitesi</title>
-    <meta name="description" content="İstanbul Üniversitesi Mezun Takip Sistemi OpenAPI 3.0 / Swagger interaktif uç nokta dokümantasyonu.">
+    <title>RESTful API &amp; Swagger Documentation — Istanbul University Alumni Portal</title>
+    <meta name="description" content="Istanbul University Alumni Portal OpenAPI 3.0 / Swagger interactive endpoint documentation.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,26 +186,26 @@
 
     <!-- Institutional Brand Topbar -->
     <header class="topbar-iu">
-        <a href="/" class="brand-block" title="Ana Sayfaya Dön">
-            <img src="/images/iu-logo.svg" alt="İstanbul Üniversitesi Logo" style="width: 40px; height: 40px; object-fit: contain;">
+        <a href="/" class="brand-block" title="Back to Home">
+            <img src="/images/iu-logo.svg" alt="Istanbul University Logo" style="width: 40px; height: 40px; object-fit: contain;">
             <div>
-                <div class="brand-title">İSTANBUL ÜNİVERSİTESİ</div>
-                <div class="brand-subtitle">RESTful API • OpenAPI 3.0 Dokümantasyonu</div>
+                <div class="brand-title">ISTANBUL UNIVERSITY</div>
+                <div class="brand-subtitle">RESTful API • OpenAPI 3.0 Documentation</div>
             </div>
         </a>
 
         <div class="topbar-actions">
             <a href="/api/swagger.json" target="_blank" class="btn-pill btn-gold">
-                <span>Saf JSON (/api/swagger.json)</span>
+                <span>Raw JSON (/api/swagger.json)</span>
             </a>
             <a href="/" class="btn-pill btn-ghost">
-                <span>Portala Dön</span>
+                <span>Back to Portal</span>
             </a>
             <a href="/users" class="btn-pill btn-ghost">
-                <span>Mezunlar</span>
+                <span>Alumni</span>
             </a>
             <a href="/job-postings" class="btn-pill btn-ghost">
-                <span>İlanlar</span>
+                <span>Jobs</span>
             </a>
         </div>
     </header>

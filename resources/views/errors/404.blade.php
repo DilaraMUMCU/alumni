@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', '404 — Sayfa Bulunamadı | İstanbul Üniversitesi')
-@section('meta_description', 'İstenen kaynak veya sayfa bulunamadı. Guardian 404 koruma kalkanı.')
+@section('title', '404 — Page Not Found | Istanbul University Alumni Portal')
+@section('meta_description', 'The requested resource or page could not be found. Guardian 404 protection shield.')
 
 @push('styles')
 <style>
@@ -101,31 +101,31 @@
     <div class="guardian-card">
         <!-- University Logo -->
         <div style="margin: 0 auto 20px auto; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;">
-            <img src="/images/iu-logo.svg" alt="İstanbul Üniversitesi Logo" style="width: 72px; height: 72px; object-fit: contain;">
+            <img src="/images/iu-logo.svg" alt="Istanbul University Logo" style="width: 72px; height: 72px; object-fit: contain;">
         </div>
 
         <div class="guardian-code">404</div>
 
         <h1 style="font-size: 28px; color: var(--iu-navy); margin-bottom: 8px;">
-            Aradığınız Kaynak <em>Bulunamadı</em>
+            Requested Resource <em>Not Found</em>
         </h1>
 
         <p style="color: var(--ink-secondary); max-width: 580px; margin: 0 auto 16px auto; font-size: 14.5px;">
-            Talep ettiğiniz web sayfası veya kaynak sunucuda mevcut değil. Güvenlik ve rota bütünlüğü için Guardian kalkanı devreye girdi.
+            The web page or resource you requested does not exist on the server. The Guardian shield has been activated for security and route integrity.
         </p>
 
         <!-- Redirect Countdown Progress Bar -->
         <div style="max-width: 480px; margin: 0 auto;">
             <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-secondary); font-weight: 600;">
-                <span>Ana Sayfaya Otomatik Yönlendirme:</span>
-                <span id="countdownText" style="color: var(--iu-crimson); font-weight: 700;">5 saniye</span>
+                <span>Automatic Redirect to Home:</span>
+                <span id="countdownText" style="color: var(--iu-crimson); font-weight: 700;">5 seconds</span>
             </div>
             <div class="countdown-bar-container">
                 <div class="countdown-bar-fill" id="countdownFill"></div>
             </div>
             <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 20px;">
                 <button type="button" id="pauseBtn" class="btn btn-secondary btn-sm" style="font-size: 11.5px; padding: 4px 12px;">
-                    Geri Sayımı Durdur
+                    Pause Countdown
                 </button>
             </div>
         </div>
@@ -133,20 +133,20 @@
         <!-- Diagnostic Inspector Panel -->
         <div class="diagnostic-panel">
             <div class="diagnostic-row">
-                <span class="diagnostic-label">Talep Edilen Yol (Path):</span>
+                <span class="diagnostic-label">Requested Path:</span>
                 <span class="diagnostic-val" style="color: var(--iu-crimson);">{{ $path ?? request()->getRequestUri() }}</span>
             </div>
             <div class="diagnostic-row">
-                <span class="diagnostic-label">HTTP Metodu:</span>
+                <span class="diagnostic-label">HTTP Method:</span>
                 <span class="diagnostic-val">{{ $method ?? request()->method() }}</span>
             </div>
             <div class="diagnostic-row">
-                <span class="diagnostic-label">Hata Zamanı:</span>
+                <span class="diagnostic-label">Error Timestamp:</span>
                 <span class="diagnostic-val">{{ $timestamp ?? date('Y-m-d H:i:s') }}</span>
             </div>
             <div class="diagnostic-row">
-                <span class="diagnostic-label">Sistem Bildirimi:</span>
-                <span class="diagnostic-val" style="font-family: var(--font-sans); font-size: 12px;">{{ $reason ?? 'Kaynak sunucuda bulunamadı.' }}</span>
+                <span class="diagnostic-label">System Notice:</span>
+                <span class="diagnostic-val" style="font-family: var(--font-sans); font-size: 12px;">{{ $reason ?? 'Resource not found on the server.' }}</span>
             </div>
         </div>
 
@@ -154,16 +154,16 @@
         <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px;">
             <a href="/" class="btn btn-primary btn-lg">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                <span>Hemen Ana Sayfaya Dön</span>
+                <span>Return to Home Now</span>
             </a>
             <a href="/users" class="btn btn-secondary">
-                Mezun Dizini
+                Alumni Directory
             </a>
             <a href="/job-postings" class="btn btn-secondary">
-                Kariyer İlanları
+                Career Postings
             </a>
             <a href="/announcements" class="btn btn-secondary">
-                Duyurular
+                Announcements
             </a>
         </div>
     </div>
@@ -181,7 +181,7 @@
     const timer = setInterval(() => {
         if (!isPaused) {
             timeLeft--;
-            if (countdownText) countdownText.textContent = `${timeLeft} saniye`;
+            if (countdownText) countdownText.textContent = `${timeLeft} seconds`;
             if (countdownFill) countdownFill.style.width = `${(timeLeft / 5) * 100}%`;
 
             if (timeLeft <= 0) {
@@ -195,11 +195,11 @@
         pauseBtn.addEventListener('click', () => {
             isPaused = !isPaused;
             if (isPaused) {
-                pauseBtn.textContent = 'Devam Ettir';
+                pauseBtn.textContent = 'Resume';
                 pauseBtn.classList.add('btn-primary');
                 pauseBtn.classList.remove('btn-secondary');
             } else {
-                pauseBtn.textContent = 'Geri Sayımı Durdur';
+                pauseBtn.textContent = 'Pause Countdown';
                 pauseBtn.classList.remove('btn-primary');
                 pauseBtn.classList.add('btn-secondary');
             }

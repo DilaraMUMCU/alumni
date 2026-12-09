@@ -84,7 +84,7 @@ class AdminController extends Controller
 
         $user = User::find($id);
         if (!$user) {
-            return $this->respond($request, false, "ID #{$id} ile kullanıcı bulunamadı.", 404);
+            return $this->respond($request, false, "User with ID #{$id} not found.", 404);
         }
 
         $oldRole = $user->role;
@@ -97,7 +97,7 @@ class AdminController extends Controller
         }
 
         $newLabel = User::formatRoleLabel($user->role);
-        $message = "Kullanıcı '{$user->name}' rolü '{$oldRole}' -> '{$newLabel}' ({$user->role}) olarak güncellendi.";
+        $message = "User '{$user->name}' role updated from '{$oldRole}' to '{$newLabel}' ({$user->role}).";
 
         return $this->respond($request, true, $message, 200, ['user' => $user->toArray()]);
     }
@@ -108,18 +108,18 @@ class AdminController extends Controller
     public function deleteUser(Request $request, $id)
     {
         if ((int) $id === (int) Auth::id()) {
-            return $this->respond($request, false, 'Kendi aktif yönetici hesabınızı silemezsiniz.', 422);
+            return $this->respond($request, false, 'You cannot delete your own active administrator account.', 422);
         }
 
         $user = User::find($id);
         if (!$user) {
-            return $this->respond($request, false, "Silinecek kullanıcı #{$id} bulunamadı.", 404);
+            return $this->respond($request, false, "User #{$id} to delete was not found.", 404);
         }
 
         $name = $user->name;
         $user->delete();
 
-        return $this->respond($request, true, "Kullanıcı '{$name}' (#{$id}) sistemden silindi.");
+        return $this->respond($request, true, "User '{$name}' (#{$id}) has been deleted from the system.");
     }
 
     /**
@@ -133,7 +133,7 @@ class AdminController extends Controller
 
         $application = Application::find($id);
         if (!$application) {
-            return $this->respond($request, false, "Başvuru #{$id} bulunamadı.", 404);
+            return $this->respond($request, false, "Application #{$id} not found.", 404);
         }
 
         $application->update(['status' => $validated['status']]);
@@ -141,7 +141,7 @@ class AdminController extends Controller
         return $this->respond(
             $request,
             true,
-            "Başvuru #{$id} durumu '{$validated['status']}' olarak güncellendi.",
+            "Application #{$id} status updated to '{$validated['status']}'.",
             200,
             ['application' => $application->toArray()]
         );
@@ -158,20 +158,20 @@ class AdminController extends Controller
 
         $announcement = Announcement::find($id);
         if (!$announcement) {
-            return $this->respond($request, false, "Duyuru #{$id} bulunamadı.", 404);
+            return $this->respond($request, false, "Announcement #{$id} not found.", 404);
         }
 
         $field = $validated['field'];
         $announcement->{$field} = !$announcement->{$field};
         $announcement->save();
 
-        $label = $field === 'pinned' ? 'Sabitleme' : 'Yayın';
-        $state = $announcement->{$field} ? 'Aktif' : 'Pasif';
+        $label = $field === 'pinned' ? 'Pinned' : 'Active';
+        $state = $announcement->{$field} ? 'Enabled' : 'Disabled';
 
         return $this->respond(
             $request,
             true,
-            "Duyuru #{$id} {$label} durumu '{$state}' olarak güncellendi.",
+            "Announcement #{$id} {$label} status updated to '{$state}'.",
             200,
             ['announcement' => $announcement->toArray()]
         );
@@ -184,13 +184,13 @@ class AdminController extends Controller
     {
         $job = JobPosting::find($id);
         if (!$job) {
-            return $this->respond($request, false, "İlan #{$id} bulunamadı.", 404);
+            return $this->respond($request, false, "Job posting #{$id} not found.", 404);
         }
 
         $title = $job->title;
         $job->delete();
 
-        return $this->respond($request, true, "İş ilanı '{$title}' (#{$id}) kaldırıldı.");
+        return $this->respond($request, true, "Job posting '{$title}' (#{$id}) has been removed.");
     }
 
     /**
@@ -200,13 +200,13 @@ class AdminController extends Controller
     {
         $announcement = Announcement::find($id);
         if (!$announcement) {
-            return $this->respond($request, false, "Duyuru #{$id} bulunamadı.", 404);
+            return $this->respond($request, false, "Announcement #{$id} not found.", 404);
         }
 
         $title = $announcement->title;
         $announcement->delete();
 
-        return $this->respond($request, true, "Duyuru '{$title}' (#{$id}) silindi.");
+        return $this->respond($request, true, "Announcement '{$title}' (#{$id}) has been deleted.");
     }
 
     /**
@@ -229,8 +229,8 @@ class AdminController extends Controller
         );
 
         $msg = $result['sent']
-            ? "Test e-postası Mailtrap ({$result['mode']}) üzerinden '{$validated['to_email']}' adresine gönderildi."
-            : 'E-posta gönderilemedi: ' . ($result['error'] ?? 'Bilinmeyen hata');
+            ? "Test email sent to '{$validated['to_email']}' via Mailtrap ({$result['mode']})."
+            : 'Failed to send email: ' . ($result['error'] ?? 'Unknown error');
 
         return $this->respond($request, (bool) $result['sent'], $msg, $result['sent'] ? 200 : 422, ['mail' => $result]);
     }

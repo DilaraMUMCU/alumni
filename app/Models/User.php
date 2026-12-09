@@ -125,17 +125,17 @@ class User extends Authenticatable
     }
 
     /**
-     * Resolve human-readable Turkish role label.
+     * Resolve human-readable role label.
      */
     public static function formatRoleLabel(?string $role): string
     {
         return match ($role) {
-            self::ROLE_UNVERIFIED => 'Doğrulanmamış',
-            self::ROLE_STUDENT    => 'Öğrenci',
-            self::ROLE_ALUMNI     => 'Mezun',
-            self::ROLE_ACADEMICS, 'academician' => 'Akademisyen',
-            self::ROLE_ADMIN      => 'Yönetici',
-            default               => 'Doğrulanmamış',
+            self::ROLE_UNVERIFIED => 'Unverified',
+            self::ROLE_STUDENT    => 'Student',
+            self::ROLE_ALUMNI     => 'Alumni',
+            self::ROLE_ACADEMICS, 'academician' => 'Academic',
+            self::ROLE_ADMIN      => 'Administrator',
+            default               => 'Unverified',
         };
     }
 
@@ -164,11 +164,11 @@ class User extends Authenticatable
         // Guests (Unauthenticated visitors)
         if (!$user) {
             return [
-                ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
-                ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
-                ['label' => 'Duyurular', 'url' => '/announcements', 'pattern' => 'announcements*'],
-                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
-                ['label' => 'Hakkımızda', 'url' => '/about', 'pattern' => 'about'],
+                ['label' => 'Home', 'url' => '/', 'pattern' => '/'],
+                ['label' => 'Jobs & Internships', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
+                ['label' => 'Announcements', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Map', 'url' => '/locations', 'pattern' => 'locations*'],
+                ['label' => 'About', 'url' => '/about', 'pattern' => 'about'],
             ];
         }
 
@@ -176,40 +176,40 @@ class User extends Authenticatable
 
         return match ($role) {
             self::ROLE_ADMIN => [
-                ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
-                ['label' => 'Admin Paneli', 'url' => '/admin', 'pattern' => 'admin*'],
-                ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
-                ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
-                ['label' => 'Duyurular', 'url' => '/announcements', 'pattern' => 'announcements*'],
-                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
+                ['label' => 'Home', 'url' => '/', 'pattern' => '/'],
+                ['label' => 'Admin Panel', 'url' => '/admin', 'pattern' => 'admin*'],
+                ['label' => 'Alumni & Students', 'url' => '/users', 'pattern' => 'users*'],
+                ['label' => 'Jobs & Internships', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
+                ['label' => 'Announcements', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Map', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             self::ROLE_ACADEMICS => [
-                ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
-                ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
-                ['label' => 'Duyurular & Etkinlikler', 'url' => '/announcements', 'pattern' => 'announcements*'],
-                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
+                ['label' => 'Home', 'url' => '/', 'pattern' => '/'],
+                ['label' => 'Alumni & Students', 'url' => '/users', 'pattern' => 'users*'],
+                ['label' => 'Announcements & Events', 'url' => '/announcements', 'pattern' => 'announcements*'],
+                ['label' => 'Map', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             self::ROLE_ALUMNI => [
-                ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
-                ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
-                ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
-                ['label' => 'Başvurular', 'url' => '/applications', 'pattern' => 'applications*'],
-                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
+                ['label' => 'Home', 'url' => '/', 'pattern' => '/'],
+                ['label' => 'Alumni & Students', 'url' => '/users', 'pattern' => 'users*'],
+                ['label' => 'Jobs & Internships', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
+                ['label' => 'Applications', 'url' => '/applications', 'pattern' => 'applications*'],
+                ['label' => 'Map', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             self::ROLE_STUDENT => [
-                ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
-                ['label' => 'Mezunlar & Öğrenciler', 'url' => '/users', 'pattern' => 'users*'],
-                ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
-                ['label' => 'Başvurularım', 'url' => '/applications?user_id=' . $user->id, 'pattern' => 'applications*'],
-                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
+                ['label' => 'Home', 'url' => '/', 'pattern' => '/'],
+                ['label' => 'Alumni & Students', 'url' => '/users', 'pattern' => 'users*'],
+                ['label' => 'Jobs & Internships', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
+                ['label' => 'My Applications', 'url' => '/applications?user_id=' . $user->id, 'pattern' => 'applications*'],
+                ['label' => 'Map', 'url' => '/locations', 'pattern' => 'locations*'],
             ],
             // Default / Unverified new users
             default => [
-                ['label' => 'Ana Sayfa', 'url' => '/', 'pattern' => '/'],
-                ['label' => 'Profilim', 'url' => '/users/' . $user->id, 'pattern' => 'users/' . $user->id . '*'],
-                ['label' => 'İş & Staj İlanları', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
-                ['label' => 'Harita', 'url' => '/locations', 'pattern' => 'locations*'],
-                ['label' => 'Hakkımızda', 'url' => '/about', 'pattern' => 'about'],
+                ['label' => 'Home', 'url' => '/', 'pattern' => '/'],
+                ['label' => 'My Profile', 'url' => '/users/' . $user->id, 'pattern' => 'users/' . $user->id . '*'],
+                ['label' => 'Jobs & Internships', 'url' => '/job-postings', 'pattern' => 'job-postings*'],
+                ['label' => 'Map', 'url' => '/locations', 'pattern' => 'locations*'],
+                ['label' => 'About', 'url' => '/about', 'pattern' => 'about'],
             ],
         };
     }
@@ -222,16 +222,16 @@ class User extends Authenticatable
     public static function primaryNavAction(?self $user = null): ?array
     {
         if (!$user) {
-            return ['label' => 'Kayıt Ol', 'url' => '/register', 'class' => 'btn btn-primary btn-sm'];
+            return ['label' => 'Register', 'url' => '/register', 'class' => 'btn btn-primary btn-sm'];
         }
 
         $role = $user->role === 'academician' ? self::ROLE_ACADEMICS : $user->role;
 
         return match ($role) {
-            self::ROLE_ADMIN     => ['label' => 'İlan Yayınla', 'url' => '/job-postings/create', 'class' => 'btn btn-primary btn-sm'],
-            self::ROLE_ALUMNI    => ['label' => 'İlan Yayınla', 'url' => '/job-postings/create', 'class' => 'btn btn-primary btn-sm'],
-            self::ROLE_ACADEMICS => ['label' => 'Duyuru Yayınla', 'url' => '/announcements/create', 'class' => 'btn btn-primary btn-sm'],
-            self::ROLE_STUDENT   => ['label' => 'Başvuru Yap', 'url' => '/applications/create', 'class' => 'btn btn-primary btn-sm'],
+            self::ROLE_ADMIN     => ['label' => 'Post a Job', 'url' => '/job-postings/create', 'class' => 'btn btn-primary btn-sm'],
+            self::ROLE_ALUMNI    => ['label' => 'Post a Job', 'url' => '/job-postings/create', 'class' => 'btn btn-primary btn-sm'],
+            self::ROLE_ACADEMICS => ['label' => 'Post Announcement', 'url' => '/announcements/create', 'class' => 'btn btn-primary btn-sm'],
+            self::ROLE_STUDENT   => ['label' => 'Apply Now', 'url' => '/applications/create', 'class' => 'btn btn-primary btn-sm'],
             default              => null, // 'unverified' users have no privileged creation CTA
         };
     }

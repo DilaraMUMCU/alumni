@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Mezun & Öğrenci Rehberi — İstanbul Üniversitesi')
-@section('meta_description', 'İstanbul Üniversitesi mezun ve öğrenci dizini. Mezunlarımızı keşfedin, kariyer bağlantıları kurun.')
+@section('title', 'Alumni & Student Directory — Istanbul University Alumni Portal')
+@section('meta_description', 'Istanbul University alumni and student directory. Discover our graduates and build career connections.')
 
 @push('styles')
 <style>
@@ -156,12 +156,12 @@
 
     <!-- Directory Hero -->
     <div class="directory-hero">
-        <span class="badge-pill badge-crimson" style="margin-bottom: 8px;">Mezun & Öğrenci Dizini</span>
+        <span class="badge-pill badge-crimson" style="margin-bottom: 8px;">Alumni & Student Directory</span>
         <h1 style="font-size: 36px; color: var(--iu-navy); margin-bottom: 8px;">
-            Geleceği Şekillendiren <em>İstanbul Üniversitesi</em> Mezunları
+            <em>Istanbul University</em> Alumni Shaping the Future
         </h1>
         <p style="color: var(--ink-secondary); max-width: 760px;">
-            Fakültelerimizden mezun olan binlerce profesyonel ve öğrenciyi keşfedin, kariyer yolculuklarına ortak olun.
+            Discover thousands of professionals and students from our faculties and connect with their career journeys.
         </p>
     </div>
 
@@ -172,8 +172,8 @@
         <aside class="card" style="padding: 24px; position: sticky; top: 100px;">
             <div class="card-header" style="margin-bottom: 16px;">
                 <div>
-                    <span class="badge-pill badge-gold" style="font-size: 10.5px;">Hızlı Kayıt</span>
-                    <h3 class="card-title" style="font-size: 18px; margin-top: 4px;">Yeni Profil Kaydı</h3>
+                    <span class="badge-pill badge-gold" style="font-size: 10.5px;">Quick Registration</span>
+                    <h3 class="card-title" style="font-size: 18px; margin-top: 4px;">New Profile Registration</h3>
                 </div>
             </div>
 
@@ -181,56 +181,56 @@
                 @csrf
 
                 <div class="form-group">
-                    <label class="form-label" for="name">Ad Soyad <span class="required">*</span></label>
-                    <input type="text" id="name" name="name" class="form-control" placeholder="Örn: Dr. Ahmet Yılmaz" required value="{{ old('name') }}">
+                    <label class="form-label" for="name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="e.g., Dr. Ahmet Yilmaz" required value="{{ old('name') }}">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="email">E-posta Adresi <span class="required">*</span></label>
-                    <input type="email" id="email" name="email" class="form-control" placeholder="Örn: ahmet@istanbul.edu.tr" required value="{{ old('email') }}">
+                    <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="e.g., ahmet@istanbul.edu.tr" required value="{{ old('email') }}">
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="form-label" for="role">Rol</label>
+                        <label class="form-label" for="role">Role</label>
                         <select id="role" name="role" class="form-select">
-                            <option value="unverified" {{ old('role') === 'unverified' ? 'selected' : '' }}>Doğrulanmamış</option>
-                            <option value="student" {{ old('role') === 'student' ? 'selected' : '' }}>Öğrenci</option>
-                            <option value="alumni" {{ old('role', 'alumni') === 'alumni' ? 'selected' : '' }}>Mezun</option>
-                            <option value="academics" {{ in_array(old('role'), ['academics', 'academician'], true) ? 'selected' : '' }}>Akademisyen</option>
-                            <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Yönetici</option>
+                            <option value="unverified" {{ old('role') === 'unverified' ? 'selected' : '' }}>Unverified</option>
+                            <option value="student" {{ old('role') === 'student' ? 'selected' : '' }}>Student</option>
+                            <option value="alumni" {{ old('role', 'alumni') === 'alumni' ? 'selected' : '' }}>Alumni</option>
+                            <option value="academics" {{ in_array(old('role'), ['academics', 'academician'], true) ? 'selected' : '' }}>Academics</option>
+                            <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrator</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="graduation_year">Mezuniyet Yılı</label>
+                        <label class="form-label" for="graduation_year">Graduation Year</label>
                         <input type="number" id="graduation_year" name="graduation_year" class="form-control" placeholder="2020" min="1950" max="2035" value="{{ old('graduation_year') }}">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="department">Bölüm / Fakülte</label>
-                    <input type="text" id="department" name="department" class="form-control" placeholder="Örn: Bilgisayar Mühendisliği" value="{{ old('department') }}">
+                    <label class="form-label" for="department">Department / Faculty</label>
+                    <input type="text" id="department" name="department" class="form-control" placeholder="e.g., Computer Engineering" value="{{ old('department') }}">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="job_title">Ünvan / Pozisyon</label>
-                    <input type="text" id="job_title" name="job_title" class="form-control" placeholder="Örn: Senior Software Engineer" value="{{ old('job_title') }}">
+                    <label class="form-label" for="job_title">Title / Position</label>
+                    <input type="text" id="job_title" name="job_title" class="form-control" placeholder="e.g., Senior Software Engineer" value="{{ old('job_title') }}">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="current_company">Çalıştığı Kurum</label>
-                    <input type="text" id="current_company" name="current_company" class="form-control" placeholder="Örn: ASELSAN / Google" value="{{ old('current_company') }}">
+                    <label class="form-label" for="current_company">Current Organization</label>
+                    <input type="text" id="current_company" name="current_company" class="form-control" placeholder="e.g., ASELSAN / Google" value="{{ old('current_company') }}">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label" for="skills">Yetenekler (Virgülle ayırın)</label>
+                    <label class="form-label" for="skills">Skills (Comma-separated)</label>
                     <input type="text" id="skills" name="skills" class="form-control" placeholder="PHP, Laravel, Docker, AI" value="{{ old('skills') }}">
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                    <span>Profili Kaydet</span>
+                    <span>Save Profile</span>
                 </button>
             </form>
         </aside>
@@ -241,14 +241,14 @@
             <div class="controls-panel">
                 <div class="search-input-wrapper">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="userLiveSearch" class="form-control" placeholder="İsim, şirket, bölüm veya yetenek ara...">
+                    <input type="text" id="userLiveSearch" class="form-control" placeholder="Search by name, company, department, or skill...">
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span class="badge-pill badge-neutral" id="userCountBadge">
-                        {{ count($users) }} Kayıtlı Üye
+                        {{ count($users) }} Registered Members
                     </span>
-                    <a href="/users/create" class="btn btn-secondary btn-sm">+ Detaylı Form</a>
+                    <a href="/users/create" class="btn btn-secondary btn-sm">+ Detailed Form</a>
                 </div>
             </div>
 
@@ -257,7 +257,7 @@
                 @forelse ($users as $user)
                     @php
                         $uId = is_array($user) ? ($user['id'] ?? '') : $user->id;
-                        $uName = is_array($user) ? ($user['name'] ?? 'İsimsiz') : $user->name;
+                        $uName = is_array($user) ? ($user['name'] ?? 'Unnamed') : $user->name;
                         $uEmail = is_array($user) ? ($user['email'] ?? '') : $user->email;
                         $uRole = is_array($user) ? ($user['role'] ?? 'alumni') : ($user->role ?? 'alumni');
                         $uDept = is_array($user) ? ($user['department'] ?? '') : ($user->department ?? '');
@@ -292,7 +292,7 @@
                             <div style="font-size: 13px; line-height: 1.5; color: var(--ink-charcoal);">
                                 @if ($uTitle || $uCompany)
                                     <div style="font-weight: 600; color: var(--iu-navy); margin-bottom: 2px;">
-                                        {{ $uTitle ?: 'Pozisyon Belirtilmedi' }} {{ $uCompany ? "@ {$uCompany}" : '' }}
+                                        {{ $uTitle ?: 'Position Not Specified' }} {{ $uCompany ? "@ {$uCompany}" : '' }}
                                     </div>
                                 @endif
                                 @if ($uDept)
@@ -317,17 +317,17 @@
                         <!-- Card Action Buttons -->
                         <div class="user-card-actions">
                             <a href="/users/{{ $uId }}" class="btn btn-secondary btn-sm" style="padding: 5px 12px; font-size: 12px;">
-                                Profil Gör ↗
+                                View Profile ↗
                             </a>
                             <div style="display: flex; gap: 6px;">
-                                <a href="/users/{{ $uId }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;" title="Düzenle">
-                                    Düzenle
+                                <a href="/users/{{ $uId }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;" title="Edit">
+                                    Edit
                                 </a>
-                                <form action="/users/{{ $uId }}" method="POST" style="margin: 0;" onsubmit="return confirm('{{ $uName }} profili silinsin mi?');">
+                                <form action="/users/{{ $uId }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete the profile of {{ $uName }}?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;" title="Sil">
-                                        Sil
+                                    <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;" title="Delete">
+                                        Delete
                                     </button>
                                 </form>
                             </div>
@@ -335,8 +335,8 @@
                     </div>
                 @empty
                     <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--ink-secondary);">
-                        <h4 style="font-size: 18px; color: var(--iu-navy); margin-bottom: 6px;">Kayıtlı Profil Bulunamadı</h4>
-                        <p style="font-size: 13.5px;">Soldaki formu kullanarak platforma ilk mezunumuzu veya öğrencimizi kaydedebilirsiniz.</p>
+                        <h4 style="font-size: 18px; color: var(--iu-navy); margin-bottom: 6px;">No Registered Profiles Found</h4>
+                        <p style="font-size: 13.5px;">Use the form on the left to register the first alumni or student on the platform.</p>
                     </div>
                 @endforelse
             </div>
@@ -368,7 +368,7 @@
             });
 
             if (badge) {
-                badge.textContent = `${visibleCount} Sonuç`;
+                badge.textContent = `${visibleCount} Results`;
             }
         });
     }

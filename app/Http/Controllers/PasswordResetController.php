@@ -39,9 +39,9 @@ class PasswordResetController extends Controller
         $validated = $request->validate([
             'email' => ['required', 'email', 'exists:users,email'],
         ], [
-            'email.required' => 'E-posta adresi zorunludur.',
-            'email.email'    => 'Lütfen geçerli bir e-posta adresi giriniz.',
-            'email.exists'   => 'Bu e-posta adresi ile sistemde kayıtlı bir kullanıcı bulunamadı.',
+            'email.required' => 'Email address is required.',
+            'email.email'    => 'Please enter a valid email address.',
+            'email.exists'   => 'No registered user was found with this email address.',
         ]);
 
         $email = strtolower(trim($validated['email']));
@@ -65,8 +65,8 @@ class PasswordResetController extends Controller
             return response()->json([
                 'success'         => (bool) ($mailResult['sent'] ?? false),
                 'message'         => ($mailResult['sent'] ?? false)
-                    ? 'Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.'
-                    : 'Şifre sıfırlama e-postası gönderilemedi: ' . ($mailResult['error'] ?? 'Mail sağlayıcı hatası'),
+                    ? 'A password reset link has been sent to your email address.'
+                    : 'Failed to send password reset email: ' . ($mailResult['error'] ?? 'Mail provider error'),
                 'mail_dispatched' => (bool) ($mailResult['sent'] ?? false),
                 'mail'            => $mailResult,
             ], ($mailResult['sent'] ?? false) ? 200 : 422);
@@ -75,12 +75,12 @@ class PasswordResetController extends Controller
         if (!($mailResult['sent'] ?? false)) {
             return back()
                 ->withInput()
-                ->with('error', 'Şifre sıfırlama e-postası gönderilemedi: ' . ($mailResult['error'] ?? 'Lütfen Mailtrap ayarlarını kontrol ediniz.'));
+                ->with('error', 'Failed to send password reset email: ' . ($mailResult['error'] ?? 'Please check your Mailtrap configuration.'));
         }
 
         return back()->with(
             'success',
-            "Şifre sıfırlama bağlantısı '{$email}' adresine gönderildi. Lütfen gelen kutunuzu kontrol ediniz."
+            "A password reset link has been sent to '{$email}'. Please check your inbox."
         );
     }
 
@@ -107,12 +107,12 @@ class PasswordResetController extends Controller
             'email'    => ['required', 'email', 'exists:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
-            'token.required'     => 'Geçersiz şifre sıfırlama bağlantısı.',
-            'email.required'     => 'E-posta adresi zorunludur.',
-            'email.exists'       => 'Bu e-posta adresi ile kayıtlı kullanıcı bulunamadı.',
-            'password.required'  => 'Yeni şifre alanı zorunludur.',
-            'password.min'       => 'Yeni şifreniz en az 8 karakter olmalıdır.',
-            'password.confirmed' => 'Yeni şifre ve şifre tekrarı birbiriyle eşleşmiyor.',
+            'token.required'     => 'Invalid password reset link.',
+            'email.required'     => 'Email address is required.',
+            'email.exists'       => 'No registered user was found with this email address.',
+            'password.required'  => 'New password is required.',
+            'password.min'       => 'Your new password must be at least 8 characters long.',
+            'password.confirmed' => 'New password and password confirmation do not match.',
         ]);
 
         $email = strtolower(trim($validated['email']));
@@ -128,13 +128,13 @@ class PasswordResetController extends Controller
             if ($request->wantsJson() || $request->isJson() || $request->is('api/*')) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş.',
+                    'message' => 'The password reset link is invalid or has expired.',
                 ], 422);
             }
 
             return back()
                 ->withInput($request->only('email'))
-                ->with('error', 'Şifre sıfırlama bağlantısı geçersiz veya süresi dolmuş. Lütfen yeni bir sıfırlama talebi oluşturun.');
+                ->with('error', 'The password reset link is invalid or has expired. Please submit a new reset request.');
         }
 
         $user = User::where('email', $email)->firstOrFail();
@@ -148,12 +148,12 @@ class PasswordResetController extends Controller
         if ($request->wantsJson() || $request->isJson() || $request->is('api/*')) {
             return response()->json([
                 'success'         => true,
-                'message'         => 'Şifreniz başarıyla güncellendi.',
+                'message'         => 'Your password has been updated successfully.',
                 'mail_dispatched' => (bool) ($mailResult['sent'] ?? false),
             ]);
         }
 
-        return redirect('/login')->with('success', 'Şifreniz başarıyla sıfırlandı! Yeni şifrenizle giriş yapabilirsiniz.');
+        return redirect('/login')->with('success', 'Your password has been reset successfully. You may now sign in with your new password.');
     }
 
     /**

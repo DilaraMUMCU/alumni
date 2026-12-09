@@ -13,7 +13,7 @@ services:
     autoDeployTrigger: checksPass
     envVars:
       - key: APP_NAME
-        value: "Istanbul Universitesi Mezun Portali"
+        value: "Istanbul University Alumni Portal"
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
@@ -21,7 +21,7 @@ services:
       - key: APP_TIMEZONE
         value: Europe/Istanbul
       - key: APP_LOCALE
-        value: tr
+        value: en
       - key: APP_URL
         sync: false
       - key: APP_KEY
@@ -67,7 +67,7 @@ services:
       - key: MAIL_FROM_ADDRESS
         sync: false
       - key: MAIL_FROM_NAME
-        value: "Istanbul Universitesi Mezun Portali"
+        value: "Istanbul University Alumni Portal"
 
       # OutService 2: Cloudinary Image Service
       - key: CLOUDINARY_CLOUD_NAME

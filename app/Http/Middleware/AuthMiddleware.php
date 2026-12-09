@@ -53,7 +53,7 @@ class AuthMiddleware
             }
 
             return redirect()->guest('/login')
-                ->with('warning', 'Bu sayfaya erişmek için lütfen önce giriş yapınız.');
+                ->with('warning', 'Please sign in first to access this page.');
         }
 
         // If no specific roles were requested, authentication alone is sufficient
@@ -70,7 +70,7 @@ class AuthMiddleware
 
         // 2. Unverified Account Guard
         if ($userRole === User::ROLE_UNVERIFIED && !in_array(User::ROLE_UNVERIFIED, $allowedRoles, true)) {
-            $reason = 'Hesabınız şu anda Doğrulanmamış (unverified) statüsündedir. Bu işlemi gerçekleştirebilmek için hesap doğrulama aşamasının tamamlanması ve uygun rolün (' . implode(', ', $requiredLabels) . ') tanımlanması gerekmektedir.';
+            $reason = 'Your account is currently in Unverified status. To perform this action, account verification must be completed and an appropriate role (' . implode(', ', $requiredLabels) . ') must be assigned.';
 
             if ($isApiRequest) {
                 return response()->json([
@@ -84,7 +84,7 @@ class AuthMiddleware
 
             return response()->view('errors.403', [
                 'isUnverified'       => true,
-                'title'              => 'Hesabınız Henüz Doğrulanmamış',
+                'title'              => 'Your Account Is Not Yet Verified',
                 'reason'             => $reason,
                 'currentRoleLabel'   => $currentLabel,
                 'requiredRoleLabels' => $requiredLabels,
@@ -93,7 +93,7 @@ class AuthMiddleware
 
         // 3. Role-Based Authorization Check
         if (!in_array($userRole, $allowedRoles, true)) {
-            $reason = "Mevcut rolünüz ({$currentLabel}) bu işlemi gerçekleştirmek için yetkili değildir. Bu işlem yalnızca şu roller tarafından yapılabilir: " . implode(', ', $requiredLabels) . '.';
+            $reason = "Your current role ({$currentLabel}) is not authorized to perform this action. This action is restricted to the following roles: " . implode(', ', $requiredLabels) . '.';
 
             if ($isApiRequest) {
                 return response()->json([
@@ -107,7 +107,7 @@ class AuthMiddleware
 
             return response()->view('errors.403', [
                 'isUnverified'       => false,
-                'title'              => 'Bu İşlem İçin Yetkiniz Bulunmamaktadır',
+                'title'              => 'You Do Not Have Permission for This Action',
                 'reason'             => $reason,
                 'currentRoleLabel'   => $currentLabel,
                 'requiredRoleLabels' => $requiredLabels,

@@ -156,11 +156,11 @@ class Guardian404Middleware
     {
         return <<<HTML
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Sayfa Bulunamadı | 404 Guardian</title>
+    <title>404 - Page Not Found | 404 Guardian</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -180,25 +180,25 @@ class Guardian404Middleware
 </head>
 <body>
     <div class="card">
-        <div class="guardian-badge">🛡️ 404 Guardian Middleware Active</div>
+        <div class="guardian-badge">404 Guardian Middleware Active</div>
         <h1>404</h1>
-        <h2>Kaynak veya Sayfa Bulunamadı</h2>
+        <h2>Resource or Page Not Found</h2>
 
         <div class="reason-box">
-            <strong>Bulunamama Sebebi (Reason):</strong>
+            <strong>Reason:</strong>
             {$reason}
         </div>
 
         <div class="meta">
-            <span><strong>İstek:</strong> {$method} {$path}</span>
-            <span><strong>Zaman:</strong> {$timestamp}</span>
+            <span><strong>Request:</strong> {$method} {$path}</span>
+            <span><strong>Timestamp:</strong> {$timestamp}</span>
         </div>
 
         <div class="actions">
-            <a href="/" class="btn btn-primary">🏠 Ana Sayfa</a>
-            <a href="/users" class="btn btn-secondary">👥 Kullanıcılar</a>
-            <a href="/job-postings" class="btn btn-secondary">💼 İlanlar</a>
-            <a href="/api/swagger" class="btn btn-secondary" target="_blank">📜 Swagger API</a>
+            <a href="/" class="btn btn-primary">Home</a>
+            <a href="/users" class="btn btn-secondary">Users</a>
+            <a href="/job-postings" class="btn btn-secondary">Job Postings</a>
+            <a href="/api/swagger" class="btn btn-secondary" target="_blank">Swagger API</a>
         </div>
     </div>
 </body>

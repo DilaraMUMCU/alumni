@@ -74,7 +74,7 @@ class ApplicationController extends Controller
             ->exists();
 
         if ($exists) {
-            return back()->withInput()->with('error', 'Bu ilana daha önce başvuru yaptınız (Mükerrer başvuru engellendi).');
+            return back()->withInput()->with('error', 'You have already applied to this posting (duplicate application prevented).');
         }
 
         $validated['status'] = 'pending';
@@ -90,7 +90,7 @@ class ApplicationController extends Controller
         }
 
         $redirectUrl = $request->input('redirect_to', '/applications');
-        return redirect($redirectUrl)->with('success', 'İş başvurunuz başarıyla sisteme kaydedildi!');
+        return redirect($redirectUrl)->with('success', 'Your job application has been submitted successfully.');
     }
 
     /**
@@ -101,7 +101,7 @@ class ApplicationController extends Controller
         $application = Application::with(['jobPosting.user', 'user'])->find($id);
 
         if (!$application) {
-            return redirect('/applications')->with('error', "ID #{$id} ile kayıtlı başvuru bulunamadı.");
+            return redirect('/applications')->with('error', "Application with ID #{$id} not found.");
         }
 
         return view('applications.show', compact('application'));
@@ -115,7 +115,7 @@ class ApplicationController extends Controller
         $application = Application::find($id);
 
         if (!$application) {
-            return back()->with('error', "Başvuru bulunamadı.");
+            return back()->with('error', 'Application not found.');
         }
 
         $validated = $request->validate([
@@ -125,16 +125,16 @@ class ApplicationController extends Controller
         $application->update(['status' => $validated['status']]);
 
         $labels = [
-            'pending'     => 'Beklemede',
-            'reviewing'   => 'İnceleniyor',
-            'shortlisted' => 'Kısa Listeye Alındı',
-            'accepted'    => 'Kabul Edildi',
-            'rejected'    => 'Reddedildi',
+            'pending'     => 'Pending',
+            'reviewing'   => 'Under Review',
+            'shortlisted' => 'Shortlisted',
+            'accepted'    => 'Accepted',
+            'rejected'    => 'Rejected',
         ];
 
         $statusLabel = $labels[$validated['status']] ?? $validated['status'];
 
-        return back()->with('success', "Adayın başvuru durumu '{$statusLabel}' olarak güncellendi.");
+        return back()->with('success', "Candidate's application status updated to '{$statusLabel}'.");
     }
 
     /**
@@ -146,9 +146,9 @@ class ApplicationController extends Controller
 
         if ($application) {
             $application->delete();
-            return back()->with('success', "Başvuru kaydı başarıyla silindi.");
+            return back()->with('success', 'Application record deleted successfully.');
         }
 
-        return back()->with('error', "Başvuru bulunamadı.");
+        return back()->with('error', 'Application not found.');
     }
 }

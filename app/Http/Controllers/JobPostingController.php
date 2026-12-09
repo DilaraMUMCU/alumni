@@ -66,7 +66,7 @@ class JobPostingController extends Controller
 
         $job = JobPosting::create($validated);
 
-        return redirect('/job-postings')->with('success', "İş ilanı '{$job->title}' başarıyla yayınlandı!");
+        return redirect('/job-postings')->with('success', "Job posting '{$job->title}' published successfully.");
     }
 
     /**
@@ -77,7 +77,7 @@ class JobPostingController extends Controller
         $job = JobPosting::with(['user', 'applications.user'])->find($id);
 
         if (!$job) {
-            return redirect('/job-postings')->with('error', "ID #{$id} ile kayıtlı iş ilanı bulunamadı.");
+            return redirect('/job-postings')->with('error', "Job posting with ID #{$id} not found.");
         }
 
         $users = User::all();
@@ -93,7 +93,7 @@ class JobPostingController extends Controller
         $job = JobPosting::find($id);
 
         if (!$job) {
-            return redirect('/job-postings')->with('error', "ID #{$id} ile kayıtlı iş ilanı bulunamadı.");
+            return redirect('/job-postings')->with('error', "Job posting with ID #{$id} not found.");
         }
 
         $users = User::all();
@@ -109,7 +109,7 @@ class JobPostingController extends Controller
         $job = JobPosting::find($id);
 
         if (!$job) {
-            return redirect('/job-postings')->with('error', "ID #{$id} ile kayıtlı iş ilanı bulunamadı.");
+            return redirect('/job-postings')->with('error', "Job posting with ID #{$id} not found.");
         }
 
         $validated = $request->validate([
@@ -125,7 +125,7 @@ class JobPostingController extends Controller
 
         $job->update($validated);
 
-        return redirect("/job-postings/{$id}")->with('success', "İş ilanı başarıyla güncellendi!");
+        return redirect("/job-postings/{$id}")->with('success', 'Job posting updated successfully.');
     }
 
     /**
@@ -138,9 +138,9 @@ class JobPostingController extends Controller
         if ($job) {
             $title = $job->title;
             $job->delete();
-            return redirect('/job-postings')->with('success', "İş ilanı '{$title}' başarıyla silindi.");
+            return redirect('/job-postings')->with('success', "Job posting '{$title}' deleted successfully.");
         }
 
-        return redirect('/job-postings')->with('error', "İlan bulunamadı.");
+        return redirect('/job-postings')->with('error', 'Job posting not found.');
     }
 }

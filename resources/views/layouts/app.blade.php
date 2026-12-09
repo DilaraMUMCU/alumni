@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'İstanbul Üniversitesi Mezun Takip Sistemi')</title>
-    <meta name="description" content="@yield('meta_description', '1453\'ten geleceğe kesintisiz bağlantı. İstanbul Üniversitesi Mezun ve Kariyer İletişim Ağı.')">
+    <title>@yield('title', 'Istanbul University Alumni Portal')</title>
+    <meta name="description" content="@yield('meta_description', 'Seamless connection from 1453 to the future. Istanbul University Alumni and Career Network.')">
 
     <!-- Fonts: Lora (Editorial Serif), Plus Jakarta Sans (UI Humanist), JetBrains Mono (Code/Telemetry) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -762,11 +762,11 @@
     <div class="navbar-wrapper">
         <nav class="navbar-floating">
             <!-- Official Istanbul University Logo -->
-            <a href="/" class="brand-seal" title="İstanbul Üniversitesi Mezun Portalı">
-                <img src="/images/iu-logo.svg" alt="İstanbul Üniversitesi Logo" class="brand-logo-img">
+            <a href="/" class="brand-seal" title="Istanbul University Alumni Portal">
+                <img src="/images/iu-logo.svg" alt="Istanbul University Logo" class="brand-logo-img">
                 <div class="brand-texts">
-                    <span class="brand-title">İSTANBUL ÜNİVERSİTESİ</span>
-                    <span class="brand-subtitle">Mezun Takip & Kariyer Ağı</span>
+                    <span class="brand-title">ISTANBUL UNIVERSITY</span>
+                    <span class="brand-subtitle">Alumni &amp; Career Network</span>
                 </div>
             </a>
 
@@ -790,7 +790,7 @@
             <!-- Dynamic Right Actions & Mobile Hamburger -->
             <div class="nav-actions">
                 @auth
-                    <a href="/profile/settings" class="btn btn-secondary btn-sm" title="Profil ve Hesap Ayarları">
+                    <a href="/profile/settings" class="btn btn-secondary btn-sm" title="Profile & Account Settings">
                         <span>{{ $navUser->name }}</span>
                         <span class="badge-pill {{ \App\Models\User::formatRoleBadgeClass($navUser->role) }}" style="font-size: 10px; padding: 2px 7px;">
                             {{ \App\Models\User::formatRoleLabel($navUser->role) }}
@@ -804,11 +804,11 @@
                     @endif
                     <form action="/logout" method="POST" style="margin: 0; display: inline;">
                         @csrf
-                        <button type="submit" class="btn btn-secondary btn-sm">Çıkış</button>
+                        <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>
                     </form>
                 @else
                     <a href="/login" class="btn btn-secondary btn-sm">
-                        <span>Giriş Yap</span>
+                        <span>Sign In</span>
                     </a>
                     @if ($primaryAction)
                         <a href="{{ $primaryAction['url'] }}" class="{{ $primaryAction['class'] }}">
@@ -817,7 +817,7 @@
                         </a>
                     @endif
                 @endauth
-                <button class="mobile-toggle" id="mobileNavToggle" aria-label="Menüyü Aç/Kapat">
+                <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
             </div>
@@ -859,7 +859,7 @@
         @if ($errors->any())
             <div class="alert-pill alert-pill-error" role="alert">
                 <div>
-                    <strong>Lütfen formdaki hataları gideriniz:</strong>
+                    <strong>Please correct the following errors in the form:</strong>
                     <ul style="margin: 6px 0 0 20px; font-size: 13px;">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -883,51 +883,51 @@
                 <!-- Col 1: Heritage & Brand -->
                 <div class="footer-col">
                     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                        <img src="/images/iu-logo.svg" alt="İstanbul Üniversitesi Logo" style="width: 44px; height: 44px; object-fit: contain;">
+                        <img src="/images/iu-logo.svg" alt="Istanbul University Logo" style="width: 44px; height: 44px; object-fit: contain;">
                         <div>
-                            <div style="font-weight: 800; font-size: 13px; color: #FFFFFF; letter-spacing: 0.5px;">İSTANBUL ÜNİVERSİTESİ</div>
-                            <div style="font-size: 11px; color: var(--iu-gold);">Mezun & Kariyer Portalı</div>
+                            <div style="font-weight: 800; font-size: 13px; color: #FFFFFF; letter-spacing: 0.5px;">ISTANBUL UNIVERSITY</div>
+                            <div style="font-size: 11px; color: var(--iu-gold);">Alumni &amp; Career Portal</div>
                         </div>
                     </div>
                     <p class="footer-brand-bio">
-                        1453'ten günümüze yarım binyılı aşan akademik gelenekle, mezunlarımızı, akademisyenlerimizi ve öğrencilerimizi geleceğin profesyonel ekosisteminde buluşturuyoruz.
+                        With an academic heritage spanning over half a millennium since 1453, we connect our alumni, faculty, and students within a unified professional ecosystem.
                     </p>
                 </div>
 
-                <!-- Col 2: Hızlı Bağlantılar -->
+                <!-- Col 2: Quick Links -->
                 <div class="footer-col">
-                    <h4>Hızlı Erişim</h4>
+                    <h4>Quick Links</h4>
                     <ul class="footer-links">
-                        <li><a href="/">Ana Sayfa</a></li>
-                        <li><a href="/register">Yeni Üye Kaydı</a></li>
-                        <li><a href="/users">Mezun & Öğrenci Dizini</a></li>
-                        <li><a href="/job-postings">Kariyer & Staj İlanları</a></li>
-                        <li><a href="/applications">Başvuru Takibi</a></li>
-                        <li><a href="/announcements">Üniversite Duyuruları</a></li>
-                        <li><a href="/about">Tarihçe & Hakkımızda</a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/register">Create Account</a></li>
+                        <li><a href="/users">Alumni &amp; Student Directory</a></li>
+                        <li><a href="/job-postings">Career &amp; Internship Opportunities</a></li>
+                        <li><a href="/applications">Application Tracking</a></li>
+                        <li><a href="/announcements">University Announcements</a></li>
+                        <li><a href="/about">History &amp; About Us</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 3: Mimari & Standartlar -->
+                <!-- Col 3: Architecture & Standards -->
                 <div class="footer-col">
-                    <h4>Mimari & Standartlar</h4>
+                    <h4>Architecture &amp; Standards</h4>
                     <ul class="footer-links">
-                        <li><a href="/brand.md" target="_blank">brand.md (Marka Kimliği)</a></li>
-                        <li><a href="/DESIGN.md" target="_blank">DESIGN.md (Tasarım Sistemi)</a></li>
-                        <li><a href="/ddd.md" target="_blank">ddd.md (Veri Modelleri)</a></li>
+                        <li><a href="/brand.md" target="_blank">brand.md (Brand Identity)</a></li>
+                        <li><a href="/DESIGN.md" target="_blank">DESIGN.md (Design System)</a></li>
+                        <li><a href="/ddd.md" target="_blank">ddd.md (Data Models)</a></li>
                         <li><a href="/api/swagger">Swagger / OpenAPI 3.0</a></li>
-                        <li><a href="/api/health">API Sağlık Kontrolü</a></li>
+                        <li><a href="/api/health">API Health Check</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 4: İletişim & Yerleşke -->
+                <!-- Col 4: Contact & Campus -->
                 <div class="footer-col">
-                    <h4>Beyazıt Yerleşkesi</h4>
+                    <h4>Beyazit Campus</h4>
                     <ul class="footer-links" style="font-size: 13px; color: #94A3B8;">
-                        <li>Beyazıt Meydanı, 34452 Fatih / İstanbul</li>
-                        <li>Tel: +90 (212) 440 00 00</li>
-                        <li>E-posta: mezun@istanbul.edu.tr</li>
-                        <li>Rektörlük Binası, Beyazıt Yerleşkesi</li>
+                        <li>Beyazit Square, 34452 Fatih / Istanbul</li>
+                        <li>Phone: +90 (212) 440 00 00</li>
+                        <li>Email: mezun@istanbul.edu.tr</li>
+                        <li>Rectorate Building, Beyazit Campus</li>
                     </ul>
                 </div>
             </div>
@@ -935,14 +935,14 @@
             <!-- Footer Bottom Line -->
             <div class="footer-bottom">
                 <div>
-                    © 1453 – {{ date('Y') }} İstanbul Üniversitesi Rektörlüğü. Tüm hakları saklıdır.
+                    &copy; 1453 – {{ date('Y') }} Istanbul University Rectorate. All rights reserved.
                 </div>
                 <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                     <span class="footer-bottom-badge">
-                        WCAG 2.1 AAA Uyumlu
+                        WCAG 2.1 AAA Compliant
                     </span>
                     <span class="footer-bottom-badge">
-                        Docker & Nginx • Laravel 11 MVC
+                        Docker &amp; Nginx • Laravel 11 MVC
                     </span>
                 </div>
             </div>

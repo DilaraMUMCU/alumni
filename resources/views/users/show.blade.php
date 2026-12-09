@@ -2,7 +2,7 @@
 
 @php
     $uId = is_array($user) ? ($user['id'] ?? '') : $user->id;
-    $uName = is_array($user) ? ($user['name'] ?? 'İsimsiz') : $user->name;
+    $uName = is_array($user) ? ($user['name'] ?? 'Unnamed') : $user->name;
     $uEmail = is_array($user) ? ($user['email'] ?? '') : $user->email;
     $uRole = is_array($user) ? ($user['role'] ?? 'alumni') : ($user->role ?? 'alumni');
     $uDept = is_array($user) ? ($user['department'] ?? '') : ($user->department ?? '');
@@ -17,8 +17,8 @@
     $uCreated = is_array($user) ? ($user['created_at'] ?? '') : ($user->created_at ?? '');
 @endphp
 
-@section('title', "{$uName} — Mezun Profili | İstanbul Üniversitesi")
-@section('meta_description', "{$uName} İstanbul Üniversitesi {$uDept} mezun profil detayları ve profesyonel kariyer bilgileri.")
+@section('title', "{$uName} — Alumni Profile | Istanbul University Alumni Portal")
+@section('meta_description', "{$uName} Istanbul University {$uDept} alumni profile details and professional career information.")
 
 @push('styles')
 <style>
@@ -117,18 +117,18 @@
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
         <a href="/users" class="btn btn-secondary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Mezun Rehberine Dön</span>
+            <span>Back to Alumni Directory</span>
         </a>
 
         <div style="display: flex; gap: 8px;">
             <a href="/users/{{ $uId }}/edit" class="btn btn-secondary btn-sm">
-                Profili Düzenle
+                Edit Profile
             </a>
-            <form action="/users/{{ $uId }}" method="POST" style="margin: 0;" onsubmit="return confirm('Bu profil kalıcı olarak silinsin mi?');">
+            <form action="/users/{{ $uId }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this profile?');">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn btn-danger btn-sm">
-                    Sil
+                    Delete
                 </button>
             </form>
         </div>
@@ -145,8 +145,8 @@
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
                 <div>
-                    <strong>Doğrulama Bekleniyor (Unverified):</strong>
-                    Bu hesap ilk kullanıcı kaydı aşamasında oluşturulmuştur ve doğrulama süreci henüz tamamlanmamıştır. Doğrulama onaylanana kadar iş başvurusu yapma veya etkinlik oluşturma gibi rol bazlı yetkiler kısıtlıdır.
+                    <strong>Verification Pending (Unverified):</strong>
+                    This account was created during initial registration and has not yet completed verification. Role-based actions such as applying for jobs or creating events are restricted until verification is approved.
                 </div>
             </div>
         @endif
@@ -169,18 +169,18 @@
                 </div>
 
                 <div style="font-size: 16px; font-weight: 600; color: var(--iu-crimson); margin-bottom: 4px;">
-                    {{ $uTitle ?: 'Pozisyon Belirtilmedi' }}
+                    {{ $uTitle ?: 'Position Not Specified' }}
                 </div>
 
                 <div style="font-size: 14px; color: var(--ink-secondary);">
-                    {{ $uCompany ? "Kurum: {$uCompany}" : '' }} {{ $uDept ? "• Fakülte: {$uDept}" : '' }}
+                    {{ $uCompany ? "Organization: {$uCompany}" : '' }} {{ $uDept ? "• Faculty: {$uDept}" : '' }}
                 </div>
             </div>
 
             @if ($uLinkedIn)
                 <div>
                     <a href="{{ $uLinkedIn }}" target="_blank" rel="noopener" class="btn btn-sapphire btn-sm">
-                        <span>LinkedIn Profili ↗</span>
+                        <span>LinkedIn Profile ↗</span>
                     </a>
                 </div>
             @endif
@@ -189,31 +189,31 @@
         <!-- Info Grid -->
         <div class="profile-info-grid">
             <div class="info-tile">
-                <div class="info-tile-label">E-Posta Adresi</div>
+                <div class="info-tile-label">Email Address</div>
                 <div class="info-tile-val">
                     <a href="mailto:{{ $uEmail }}" style="color: var(--academic-sapphire);">{{ $uEmail }}</a>
                 </div>
             </div>
 
             <div class="info-tile">
-                <div class="info-tile-label">Bölüm / Fakülte</div>
-                <div class="info-tile-val">{{ $uDept ?: 'Belirtilmedi' }}</div>
+                <div class="info-tile-label">Department / Faculty</div>
+                <div class="info-tile-val">{{ $uDept ?: 'Not specified' }}</div>
             </div>
 
             <div class="info-tile">
-                <div class="info-tile-label">Mezuniyet Yılı</div>
+                <div class="info-tile-label">Graduation Year</div>
                 <div class="info-tile-val">
                     @if ($uYear)
-                        {{ $uYear }} Mezuniyeti
+                        Class of {{ $uYear }}
                     @else
-                        Belirtilmedi
+                        Not specified
                     @endif
                 </div>
             </div>
 
             <div class="info-tile">
-                <div class="info-tile-label">Çalıştığı Kurum</div>
-                <div class="info-tile-val">{{ $uCompany ?: 'Belirtilmedi' }}</div>
+                <div class="info-tile-label">Current Organization</div>
+                <div class="info-tile-val">{{ $uCompany ?: 'Not specified' }}</div>
             </div>
         </div>
 
@@ -221,7 +221,7 @@
         @if (!empty($uSkills))
             <div style="margin-bottom: 32px;">
                 <h3 style="font-size: 14px; font-weight: 700; text-transform: uppercase; color: var(--iu-navy); letter-spacing: 0.5px; margin-bottom: 12px;">
-                    Uzmanlık ve Yetenekler
+                    Expertise & Skills
                 </h3>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
                     @foreach ((array)$uSkills as $skill)
@@ -236,9 +236,9 @@
         <!-- Footer / Timestamps -->
         <div class="profile-actions-bar">
             <div style="font-size: 12px; color: var(--ink-muted);">
-                Kayıt Tarihi: {{ $uCreated ? \Carbon\Carbon::parse($uCreated)->format('d.m.Y H:i') : 'Kayıtlı' }}
+                Registration Date: {{ $uCreated ? \Carbon\Carbon::parse($uCreated)->format('d.m.Y H:i') : 'Registered' }}
             </div>
-            <a href="/users" class="btn btn-secondary btn-sm">Listeye Dön</a>
+            <a href="/users" class="btn btn-secondary btn-sm">Back to Directory</a>
         </div>
 
     </div>

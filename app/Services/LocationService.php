@@ -20,7 +20,7 @@ class LocationService
     /**
      * Geocode a free-form event address or campus venue.
      */
-    public function geocodeAddress(string $address, string $lang = 'tr', int $limit = 5): GeocodingResult
+    public function geocodeAddress(string $address, string $lang = 'en', int $limit = 5): GeocodingResult
     {
         return $this->geoapify->forwardGeocode($address, [
             'lang'  => $lang,
@@ -33,7 +33,7 @@ class LocationService
      *
      * @return array<string, mixed>
      */
-    public function resolveEventLocation(string $location, string $lang = 'tr'): array
+    public function resolveEventLocation(string $location, string $lang = 'en'): array
     {
         $result = $this->geocodeAddress($location, $lang, 3);
         $style = (string) config('services.geoapify.default_style', 'osm-bright');

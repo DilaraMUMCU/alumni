@@ -96,7 +96,7 @@ Route::get('/api/health', function () {
 /* -------------------------------------------------------------------------- */
 Route::get('/api/locations/geocode', function (Request $request, \App\Services\LocationService $locationService) {
     $text = (string) $request->query('text', '');
-    $lang = (string) $request->query('lang', 'tr');
+    $lang = (string) $request->query('lang', 'en');
     $data = $locationService->resolveEventLocation($text, $lang);
 
     $status = $data['available']
@@ -301,7 +301,7 @@ Route::get('/api/swagger', function (Request $request) {
 // 5xx Guardian Test Web Route (disabled in production)
 Route::get('/test-500', function () {
     abort_if(app()->isProduction(), 404);
-    throw new \RuntimeException('Kritik sistem bileşeni yanıt vermedi: Veritabanı havuzu tükendi.');
+    throw new \RuntimeException('Critical system component failed to respond: database connection pool exhausted.');
 });
 
 /* -------------------------------------------------------------------------- */
@@ -310,7 +310,7 @@ Route::get('/test-500', function () {
 // Generic 404 Error Page Route
 Route::get('/404', function (Request $request) {
     $request->attributes->set('logged_to_error_log', true);
-    $reason = $request->query('reason') ?? session('reason') ?? 'Aradığınız sayfa veya kaynak sunucuda bulunamadı.';
+    $reason = $request->query('reason') ?? session('reason') ?? 'The requested page or resource could not be found on this server.';
     $path = $request->query('invalid_path') ?? session('invalid_path') ?? '/' . ltrim($request->path(), '/');
     $method = $request->query('method') ?? session('method') ?? 'GET';
     $timestamp = date('Y-m-d H:i:s');

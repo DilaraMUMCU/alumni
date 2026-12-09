@@ -64,24 +64,24 @@ class Guardian5xxMiddleware
                 : "Internal server error: " . class_basename($e) . " was thrown without a message.";
         }
 
-        // Production-safe Turkish error explanations
+        // Production-safe English error explanations
         if ($e instanceof \Illuminate\Database\QueryException) {
             $errorCode = (int) ($e->errorInfo[1] ?? 0);
             if ($errorCode === 1062) {
-                return "Girdiğiniz bilgilerden biri (ör. e-posta adresi) sistemde zaten kayıtlı olduğu için işlem tamamlanamadı.";
+                return "The operation could not be completed because one of the provided values (such as an email address) is already registered in the system.";
             }
             if ($errorCode === 1451 || $errorCode === 1452) {
-                return "Bu kayıt başka kayıtlarla (ilan, başvuru veya etkinlik) ilişkili olduğu için işlem tamamlanamadı.";
+                return "The operation could not be completed because this record is associated with other records (job postings, applications, or events).";
             }
             if ($errorCode === 1366 || $errorCode === 1265) {
-                return "Girilen alanlardan biri beklenen veri biçimiyle uyuşmadığı için kayıt güncellenemedi. Lütfen form alanlarını kontrol ediniz.";
+                return "The record could not be updated because one of the entered fields does not match the expected data format. Please check your form inputs.";
             }
-            return "Veritabanı işlemi sırasında beklenmeyen bir hata oluştu. Lütfen girdiğiniz bilgileri kontrol edip tekrar deneyiniz.";
+            return "An unexpected error occurred during the database operation. Please verify your input and try again.";
         }
 
         return !empty($message) && config('app.debug')
             ? $message
-            : "İsteğiniz işlenirken sunucu tarafında beklenmeyen bir hata oluştu. Lütfen tekrar deneyiniz.";
+            : "An unexpected server error occurred while processing your request. Please try again.";
     }
 
     /**
@@ -118,12 +118,12 @@ class Guardian5xxMiddleware
     protected function defaultStatusReason(int $statusCode): string
     {
         return match ($statusCode) {
-            500 => "İsteğiniz işlenirken sunucu tarafında beklenmeyen bir hata oluştu. Lütfen girdiğiniz bilgileri kontrol ederek tekrar deneyiniz.",
-            501 => "Bu işlem sunucu tarafından henüz desteklenmemektedir.",
-            502 => "Sunucu harici bir servisten geçerli bir yanıt alamadı. Lütfen kısa süre sonra tekrar deneyiniz.",
-            503 => "Sistem şu anda geçici olarak kullanılamıyor. Lütfen birkaç saniye sonra tekrar deneyiniz.",
-            504 => "Sunucu yanıt süresi aşıldı. Lütfen tekrar deneyiniz.",
-            default => "Beklenmeyen bir sunucu hatası oluştu (HTTP {$statusCode}).",
+            500 => "An unexpected server error occurred while processing your request. Please check your input and try again.",
+            501 => "This operation is not currently supported by the server.",
+            502 => "The server received an invalid response from an external service. Please try again shortly.",
+            503 => "The system is temporarily unavailable. Please try again in a few seconds.",
+            504 => "The server response timed out. Please try again.",
+            default => "An unexpected server error occurred (HTTP {$statusCode}).",
         };
     }
 
@@ -189,11 +189,11 @@ class Guardian5xxMiddleware
     {
         return <<<HTML
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{$statusCode} - Sunucu Hatası | 5xx Guardian</title>
+    <title>{$statusCode} - Server Error | 5xx Guardian</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -213,24 +213,24 @@ class Guardian5xxMiddleware
 </head>
 <body>
     <div class="card">
-        <div class="guardian-badge">Sunucu Hatası ({$statusCode})</div>
+        <div class="guardian-badge">Server Error ({$statusCode})</div>
         <h1>{$statusCode}</h1>
-        <h2>İşleminiz Tamamlanamadı</h2>
+        <h2>Your Request Could Not Be Completed</h2>
 
         <div class="reason-box">
-            <strong>Hata Açıklaması:</strong>
+            <strong>Error Details:</strong>
             {$reason}
         </div>
 
         <div class="meta">
-            <span><strong>İstek:</strong> {$method} {$path}</span>
-            <span><strong>Zaman:</strong> {$timestamp}</span>
+            <span><strong>Request:</strong> {$method} {$path}</span>
+            <span><strong>Timestamp:</strong> {$timestamp}</span>
         </div>
 
         <div class="actions">
-            <a href="/" class="btn btn-primary">Ana Sayfa</a>
-            <a href="/users" class="btn btn-secondary">Kullanıcılar</a>
-            <a href="/job-postings" class="btn btn-secondary">İlanlar</a>
+            <a href="/" class="btn btn-primary">Home</a>
+            <a href="/users" class="btn btn-secondary">Users</a>
+            <a href="/job-postings" class="btn btn-secondary">Job Postings</a>
         </div>
     </div>
 </body>

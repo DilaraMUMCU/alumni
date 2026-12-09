@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Yönetim Paneli (Admin) — İstanbul Üniversitesi Mezun Portalı')
-@section('meta_description', 'İstanbul Üniversitesi Mezun ve Kariyer Portalı merkezi yönetim ve veri manipülasyon paneli.')
+@section('title', 'Administration Panel — Istanbul University Alumni Portal')
+@section('meta_description', 'Central administration and data management panel for the Istanbul University Alumni Portal.')
 
 @push('styles')
 <style>
@@ -190,47 +190,47 @@
     <section class="admin-hero">
         <div>
             <span class="badge-pill badge-gold" style="background: rgba(212, 175, 55, 0.18); color: var(--iu-gold); border-color: rgba(212, 175, 55, 0.45);">
-                Yönetici Yetkisi Aktif • RBAC Korumalı
+                Administrator Access Active • RBAC Protected
             </span>
-            <h1>İstanbul Üniversitesi Yönetim Paneli</h1>
+            <h1>Istanbul University Administration Panel</h1>
             <p>
-                Aktif Yönetici: <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->email }}) —
-                Kullanıcı rollerini, iş ilanlarını, aday başvurularını ve duyuruları buradan doğrudan yönetebilirsiniz.
+                Active Administrator: <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->email }}) —
+                Manage user roles, job postings, candidate applications, and announcements directly from here.
             </p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="/users/create" class="btn btn-gold btn-sm">Yeni Kullanıcı Ekle</a>
-            <a href="/job-postings/create" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);">Yeni İlan</a>
-            <a href="/announcements/create" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);">Yeni Duyuru</a>
+            <a href="/users/create" class="btn btn-gold btn-sm">Add New User</a>
+            <a href="/job-postings/create" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);">New Posting</a>
+            <a href="/announcements/create" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);">New Announcement</a>
         </div>
     </section>
 
     <!-- Live System KPIs -->
     <section class="admin-kpi-grid">
         <div class="admin-kpi-card">
-            <div class="admin-kpi-label">Toplam Kullanıcı</div>
+            <div class="admin-kpi-label">Total Users</div>
             <div class="admin-kpi-value">{{ $stats['total_users'] }}</div>
             <div class="admin-kpi-sub">
-                {{ $stats['students_count'] }} Öğrenci • {{ $stats['alumni_count'] }} Mezun • {{ $stats['academics_count'] }} Akademisyen • {{ $stats['admins_count'] }} Yönetici
+                {{ $stats['students_count'] }} Students • {{ $stats['alumni_count'] }} Alumni • {{ $stats['academics_count'] }} Academics • {{ $stats['admins_count'] }} Admins
             </div>
         </div>
 
         <div class="admin-kpi-card" style="border-left: 4px solid var(--iu-gold);">
-            <div class="admin-kpi-label">Doğrulama Bekleyen (Unverified)</div>
+            <div class="admin-kpi-label">Pending Verification (Unverified)</div>
             <div class="admin-kpi-value" style="color: var(--iu-crimson);">{{ $stats['unverified_users'] }}</div>
-            <div class="admin-kpi-sub">Rol ataması bekleyen yeni kayıtlı hesaplar</div>
+            <div class="admin-kpi-sub">Newly registered accounts awaiting role assignment</div>
         </div>
 
         <div class="admin-kpi-card">
-            <div class="admin-kpi-label">Kariyer İlanları & Başvurular</div>
+            <div class="admin-kpi-label">Career Postings & Applications</div>
             <div class="admin-kpi-value">{{ $stats['jobs_count'] }} / {{ $stats['applications_count'] }}</div>
-            <div class="admin-kpi-sub">Aktif iş ilanı ve toplam aday başvurusu</div>
+            <div class="admin-kpi-sub">Active job postings and total candidate applications</div>
         </div>
 
         <div class="admin-kpi-card">
-            <div class="admin-kpi-label">Kurumsal Duyurular</div>
+            <div class="admin-kpi-label">Institutional Announcements</div>
             <div class="admin-kpi-value">{{ $stats['announcements_count'] }}</div>
-            <div class="admin-kpi-sub">Yayındaki ve arşivdeki tüm duyurular</div>
+            <div class="admin-kpi-sub">All published and archived announcements</div>
         </div>
     </section>
 
@@ -238,30 +238,30 @@
     <section class="admin-section-card" id="users-section">
         <div class="admin-section-header">
             <div>
-                <h2 class="admin-section-title">Kullanıcı ve Rol Yönetimi</h2>
+                <h2 class="admin-section-title">User & Role Management</h2>
                 <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
-                    Doğrulanmamış hesapları onaylayıp rol atayabilir veya mevcut kullanıcı rollerini doğrudan değiştirebilirsiniz.
+                    Approve unverified accounts and assign roles, or update existing user roles directly.
                 </p>
             </div>
-            <span class="badge-pill badge-neutral">{{ $users->count() }} Kayıt Listeleniyor</span>
+            <span class="badge-pill badge-neutral">{{ $users->count() }} Records Listed</span>
         </div>
 
         <div class="admin-filter-row">
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <a href="/admin" class="filter-pill {{ empty($roleFilter) ? 'active' : '' }}">Tümü</a>
-                <a href="/admin?role=unverified" class="filter-pill {{ $roleFilter === 'unverified' ? 'active' : '' }}">Doğrulanmamış ({{ $stats['unverified_users'] }})</a>
-                <a href="/admin?role=student" class="filter-pill {{ $roleFilter === 'student' ? 'active' : '' }}">Öğrenci</a>
-                <a href="/admin?role=alumni" class="filter-pill {{ $roleFilter === 'alumni' ? 'active' : '' }}">Mezun</a>
-                <a href="/admin?role=academics" class="filter-pill {{ $roleFilter === 'academics' ? 'active' : '' }}">Akademisyen</a>
-                <a href="/admin?role=admin" class="filter-pill {{ $roleFilter === 'admin' ? 'active' : '' }}">Yönetici</a>
+                <a href="/admin" class="filter-pill {{ empty($roleFilter) ? 'active' : '' }}">All</a>
+                <a href="/admin?role=unverified" class="filter-pill {{ $roleFilter === 'unverified' ? 'active' : '' }}">Unverified ({{ $stats['unverified_users'] }})</a>
+                <a href="/admin?role=student" class="filter-pill {{ $roleFilter === 'student' ? 'active' : '' }}">Student</a>
+                <a href="/admin?role=alumni" class="filter-pill {{ $roleFilter === 'alumni' ? 'active' : '' }}">Alumni</a>
+                <a href="/admin?role=academics" class="filter-pill {{ $roleFilter === 'academics' ? 'active' : '' }}">Academics</a>
+                <a href="/admin?role=admin" class="filter-pill {{ $roleFilter === 'admin' ? 'active' : '' }}">Administrator</a>
             </div>
 
             <form action="/admin" method="GET" style="display: flex; gap: 8px; align-items: center;">
                 @if ($roleFilter)
                     <input type="hidden" name="role" value="{{ $roleFilter }}">
                 @endif
-                <input type="text" name="search" class="form-control" style="padding: 7px 12px; font-size: 13px; width: 230px;" placeholder="Ad, e-posta veya bölüm ara..." value="{{ $search }}">
-                <button type="submit" class="btn btn-sapphire btn-sm">Ara</button>
+                <input type="text" name="search" class="form-control" style="padding: 7px 12px; font-size: 13px; width: 230px;" placeholder="Search by name, email, or department..." value="{{ $search }}">
+                <button type="submit" class="btn btn-sapphire btn-sm">Search</button>
             </form>
         </div>
 
@@ -270,11 +270,11 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Kullanıcı</th>
-                        <th>Fakülte / Bölüm</th>
-                        <th>Mevcut Rol</th>
-                        <th>Rol Değiştir / Doğrula</th>
-                        <th style="text-align: right;">İşlemler</th>
+                        <th>User</th>
+                        <th>Faculty / Department</th>
+                        <th>Current Role</th>
+                        <th>Change Role / Verify</th>
+                        <th style="text-align: right;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -286,9 +286,9 @@
                                 <div style="font-size: 12px; color: var(--ink-secondary);">{{ $u->email }}</div>
                             </td>
                             <td>
-                                <div>{{ $u->department ?: 'Belirtilmedi' }}</div>
+                                <div>{{ $u->department ?: 'Not specified' }}</div>
                                 @if ($u->graduation_year)
-                                    <div style="font-size: 11.5px; color: var(--ink-secondary);">Mezuniyet: {{ $u->graduation_year }}</div>
+                                    <div style="font-size: 11.5px; color: var(--ink-secondary);">Graduation: {{ $u->graduation_year }}</div>
                                 @endif
                             </td>
                             <td>
@@ -300,23 +300,23 @@
                                 <form action="/admin/users/{{ $u->id }}/role" method="POST" class="inline-action-form">
                                     @csrf
                                     @method('PATCH')
-                                    <select name="role" class="inline-select" aria-label="Kullanıcı Rolü">
-                                        <option value="unverified" {{ $u->role === 'unverified' ? 'selected' : '' }}>Doğrulanmamış</option>
-                                        <option value="student" {{ $u->role === 'student' ? 'selected' : '' }}>Öğrenci</option>
-                                        <option value="alumni" {{ $u->role === 'alumni' ? 'selected' : '' }}>Mezun</option>
-                                        <option value="academics" {{ in_array($u->role, ['academics', 'academician'], true) ? 'selected' : '' }}>Akademisyen</option>
-                                        <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Yönetici</option>
+                                    <select name="role" class="inline-select" aria-label="User Role">
+                                        <option value="unverified" {{ $u->role === 'unverified' ? 'selected' : '' }}>Unverified</option>
+                                        <option value="student" {{ $u->role === 'student' ? 'selected' : '' }}>Student</option>
+                                        <option value="alumni" {{ $u->role === 'alumni' ? 'selected' : '' }}>Alumni</option>
+                                        <option value="academics" {{ in_array($u->role, ['academics', 'academician'], true) ? 'selected' : '' }}>Academics</option>
+                                        <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Administrator</option>
                                     </select>
-                                    <button type="submit" class="btn btn-primary btn-sm" style="padding: 6px 12px; font-size: 12px;">Güncelle</button>
+                                    <button type="submit" class="btn btn-primary btn-sm" style="padding: 6px 12px; font-size: 12px;">Update</button>
                                 </form>
                             </td>
                             <td style="text-align: right; white-space: nowrap;">
-                                <a href="/users/{{ $u->id }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">Düzenle</a>
+                                <a href="/users/{{ $u->id }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">Edit</a>
                                 @if ((int) $u->id !== (int) auth()->id())
-                                    <form action="/admin/users/{{ $u->id }}" method="POST" style="display: inline; margin: 0;" onsubmit="return confirm('Bu kullanıcıyı kalıcı olarak silmek istediğinize emin misiniz?');">
+                                    <form action="/admin/users/{{ $u->id }}" method="POST" style="display: inline; margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this user?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;">Sil</button>
+                                        <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;">Delete</button>
                                     </form>
                                 @endif
                             </td>
@@ -324,7 +324,7 @@
                     @empty
                         <tr>
                             <td colspan="6" style="text-align: center; padding: 28px; color: var(--ink-secondary);">
-                                Seçilen filtrelere uygun kullanıcı bulunamadı.
+                                No users found matching the selected filters.
                             </td>
                         </tr>
                     @endforelse
@@ -337,12 +337,12 @@
     <section class="admin-section-card" id="applications-section">
         <div class="admin-section-header">
             <div>
-                <h2 class="admin-section-title">Aday Başvuru Yönetimi</h2>
+                <h2 class="admin-section-title">Candidate Application Management</h2>
                 <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
-                    Tüm kariyer başvurularının değerlendirme aşamalarını buradan güncelleyebilirsiniz.
+                    Update the review status of all career applications directly from here.
                 </p>
             </div>
-            <span class="badge-pill badge-neutral">{{ $applications->count() }} Başvuru</span>
+            <span class="badge-pill badge-neutral">{{ $applications->count() }} Applications</span>
         </div>
 
         <div class="admin-table-wrap">
@@ -350,10 +350,10 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Aday</th>
-                        <th>İlan & Kurum</th>
-                        <th>Durum Güncelle</th>
-                        <th style="text-align: right;">Detay</th>
+                        <th>Candidate</th>
+                        <th>Posting & Organization</th>
+                        <th>Update Status</th>
+                        <th style="text-align: right;">Details</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -361,11 +361,11 @@
                         <tr>
                             <td style="font-family: var(--font-mono); font-size: 12px;">#{{ $app->id }}</td>
                             <td>
-                                <div style="font-weight: 700; color: var(--iu-navy);">{{ $app->user->name ?? 'Bilinmiyor' }}</div>
+                                <div style="font-weight: 700; color: var(--iu-navy);">{{ $app->user->name ?? 'Unknown' }}</div>
                                 <div style="font-size: 12px; color: var(--ink-secondary);">{{ $app->user->email ?? '' }}</div>
                             </td>
                             <td>
-                                <div style="font-weight: 600;">{{ $app->jobPosting->title ?? 'İlan Silinmiş' }}</div>
+                                <div style="font-weight: 600;">{{ $app->jobPosting->title ?? 'Posting Removed' }}</div>
                                 <div style="font-size: 12px; color: var(--ink-secondary);">{{ $app->jobPosting->company ?? '' }}</div>
                             </td>
                             <td>
@@ -373,22 +373,22 @@
                                     @csrf
                                     @method('PATCH')
                                     <select name="status" class="inline-select">
-                                        <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Beklemede</option>
-                                        <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>İnceleniyor</option>
-                                        <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Kısa Listede</option>
-                                        <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Kabul Edildi</option>
-                                        <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Reddedildi</option>
+                                        <option value="pending" {{ $app->status === 'pending' ? 'selected' : '' }}>Pending</option>
+                                        <option value="reviewing" {{ $app->status === 'reviewing' ? 'selected' : '' }}>Reviewing</option>
+                                        <option value="shortlisted" {{ $app->status === 'shortlisted' ? 'selected' : '' }}>Shortlisted</option>
+                                        <option value="accepted" {{ $app->status === 'accepted' ? 'selected' : '' }}>Accepted</option>
+                                        <option value="rejected" {{ $app->status === 'rejected' ? 'selected' : '' }}>Rejected</option>
                                     </select>
-                                    <button type="submit" class="btn btn-sapphire btn-sm" style="padding: 6px 12px; font-size: 12px;">Kaydet</button>
+                                    <button type="submit" class="btn btn-sapphire btn-sm" style="padding: 6px 12px; font-size: 12px;">Save</button>
                                 </form>
                             </td>
                             <td style="text-align: right;">
-                                <a href="/applications/{{ $app->id }}" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">İncele</a>
+                                <a href="/applications/{{ $app->id }}" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">View</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-secondary);">Kayıtlı başvuru bulunmamaktadır.</td>
+                            <td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-secondary);">No applications on record.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -400,12 +400,12 @@
     <section class="admin-section-card" id="announcements-section">
         <div class="admin-section-header">
             <div>
-                <h2 class="admin-section-title">Duyuru Yönetimi</h2>
+                <h2 class="admin-section-title">Announcement Management</h2>
                 <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
-                    Duyuruları başa sabitleyebilir, yayından kaldırabilir veya silebilirsiniz.
+                    Pin announcements to the top, archive them, or remove them permanently.
                 </p>
             </div>
-            <a href="/announcements/create" class="btn btn-primary btn-sm">Yeni Duyuru Yayınla</a>
+            <a href="/announcements/create" class="btn btn-primary btn-sm">Publish New Announcement</a>
         </div>
 
         <div class="admin-table-wrap">
@@ -413,9 +413,9 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Başlık & Kategori</th>
-                        <th>Durum</th>
-                        <th style="text-align: right;">Hızlı İşlemler</th>
+                        <th>Title & Category</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Quick Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -428,10 +428,10 @@
                             </td>
                             <td>
                                 @if ($ann->pinned)
-                                    <span class="badge-pill badge-gold" style="font-size: 11px;">Sabitli</span>
+                                    <span class="badge-pill badge-gold" style="font-size: 11px;">Pinned</span>
                                 @endif
                                 <span class="badge-pill {{ $ann->is_active ? 'badge-crimson' : 'badge-neutral' }}" style="font-size: 11px;">
-                                    {{ $ann->is_active ? 'Yayında' : 'Arşivde' }}
+                                    {{ $ann->is_active ? 'Published' : 'Archived' }}
                                 </span>
                             </td>
                             <td style="text-align: right; white-space: nowrap;">
@@ -440,7 +440,7 @@
                                     @method('PATCH')
                                     <input type="hidden" name="field" value="pinned">
                                     <button type="submit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">
-                                        {{ $ann->pinned ? 'Sabiti Kaldır' : 'Sabitle' }}
+                                        {{ $ann->pinned ? 'Unpin' : 'Pin' }}
                                     </button>
                                 </form>
                                 <form action="/admin/announcements/{{ $ann->id }}/toggle" method="POST" style="display: inline; margin: 0;">
@@ -448,19 +448,19 @@
                                     @method('PATCH')
                                     <input type="hidden" name="field" value="is_active">
                                     <button type="submit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">
-                                        {{ $ann->is_active ? 'Arşivle' : 'Yayınla' }}
+                                        {{ $ann->is_active ? 'Archive' : 'Publish' }}
                                     </button>
                                 </form>
-                                <form action="/admin/announcements/{{ $ann->id }}" method="POST" style="display: inline; margin: 0;" onsubmit="return confirm('Bu duyuru silinsin mi?');">
+                                <form action="/admin/announcements/{{ $ann->id }}" method="POST" style="display: inline; margin: 0;" onsubmit="return confirm('Are you sure you want to delete this announcement?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;">Sil</button>
+                                    <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;">Delete</button>
                                 </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" style="text-align: center; padding: 24px; color: var(--ink-secondary);">Kayıtlı duyuru bulunmamaktadır.</td>
+                            <td colspan="4" style="text-align: center; padding: 24px; color: var(--ink-secondary);">No announcements on record.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -472,12 +472,12 @@
     <section class="admin-section-card" id="jobs-section">
         <div class="admin-section-header">
             <div>
-                <h2 class="admin-section-title">İş ve Staj İlanı Yönetimi</h2>
+                <h2 class="admin-section-title">Job & Internship Posting Management</h2>
                 <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
-                    Yayınlanan kariyer ilanlarını inceleyebilir, düzenleyebilir veya kaldırabilirsiniz.
+                    Review, edit, or remove published career postings.
                 </p>
             </div>
-            <a href="/job-postings/create" class="btn btn-primary btn-sm">Yeni İlan Ekle</a>
+            <a href="/job-postings/create" class="btn btn-primary btn-sm">Add New Posting</a>
         </div>
 
         <div class="admin-table-wrap">
@@ -485,10 +485,10 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Pozisyon & Kurum</th>
-                        <th>Yayınlayan</th>
-                        <th>Başvuru</th>
-                        <th style="text-align: right;">İşlemler</th>
+                        <th>Position & Organization</th>
+                        <th>Posted By</th>
+                        <th>Applications</th>
+                        <th style="text-align: right;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -497,22 +497,22 @@
                             <td style="font-family: var(--font-mono); font-size: 12px;">#{{ $job->id }}</td>
                             <td>
                                 <div style="font-weight: 700; color: var(--iu-navy);">{{ $job->title }}</div>
-                                <div style="font-size: 12px; color: var(--ink-secondary);">{{ $job->company }} • {{ $job->city ?? 'Belirtilmedi' }}</div>
+                                <div style="font-size: 12px; color: var(--ink-secondary);">{{ $job->company }} • {{ $job->city ?? 'Not specified' }}</div>
                             </td>
-                            <td style="font-size: 12.5px;">{{ $job->user->name ?? 'Sistem' }}</td>
-                            <td><span class="badge-pill badge-neutral">{{ $job->applications->count() }} Aday</span></td>
+                            <td style="font-size: 12.5px;">{{ $job->user->name ?? 'System' }}</td>
+                            <td><span class="badge-pill badge-neutral">{{ $job->applications->count() }} Candidates</span></td>
                             <td style="text-align: right; white-space: nowrap;">
-                                <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">Düzenle</a>
-                                <form action="/admin/job-postings/{{ $job->id }}" method="POST" style="display: inline; margin: 0;" onsubmit="return confirm('Bu iş ilanı kalıcı olarak silinsin mi?');">
+                                <a href="/job-postings/{{ $job->id }}/edit" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 12px;">Edit</a>
+                                <form action="/admin/job-postings/{{ $job->id }}" method="POST" style="display: inline; margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this job posting?');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;">Sil</button>
+                                    <button type="submit" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 12px;">Delete</button>
                                 </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-secondary);">Kayıtlı iş ilanı bulunmamaktadır.</td>
+                            <td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-secondary);">No job postings on record.</td>
                         </tr>
                     @endforelse
                 </tbody>

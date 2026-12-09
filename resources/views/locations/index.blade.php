@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Yerleşke ve Etkinlik Haritası — İstanbul Üniversitesi')
-@section('meta_description', 'Geoapify destekli etkileşimli yerleşke ve etkinlik konumu arama haritası.')
+@section('title', 'Campus & Event Map — Istanbul University Alumni Portal')
+@section('meta_description', 'Interactive campus and event location search map powered by Geoapify.')
 
 @push('styles')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -91,22 +91,22 @@
 <div class="container">
     <div style="margin-bottom: 24px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
         <div>
-            <span class="badge-pill badge-crimson" style="margin-bottom: 8px;">Geoapify Konum & Harita Servisi</span>
+            <span class="badge-pill badge-crimson" style="margin-bottom: 8px;">Geoapify Location &amp; Map Service</span>
             <h1 style="font-family: var(--font-serif); font-size: 32px; color: var(--iu-navy); margin: 0;">
-                Yerleşke ve Etkinlik Haritası
+                Campus &amp; Event Map
             </h1>
             <p style="font-size: 14.5px; color: var(--ink-secondary); margin-top: 6px;">
-                Adres veya yerleşke adı arayarak canlı koordinatları (Forward Geocoding) ve etkileşimli harita konumunu görüntüleyin.
+                Search by address or campus name to view live coordinates (Forward Geocoding) and interactive map locations.
             </p>
         </div>
 
         <div style="display: flex; align-items: center; gap: 8px;">
-            <label for="mapStyleSelect" style="font-size: 12.5px; font-weight: 700; color: var(--ink-secondary);">Harita Stili:</label>
+            <label for="mapStyleSelect" style="font-size: 12.5px; font-weight: 700; color: var(--ink-secondary);">Map Style:</label>
             <select id="mapStyleSelect" class="form-select" style="width: auto; padding: 7px 14px; font-size: 13px;">
-                <option value="osm-bright" selected>OSM Bright (Varsayılan)</option>
+                <option value="osm-bright" selected>OSM Bright (Default)</option>
                 <option value="osm-carto">OSM Carto</option>
                 <option value="positron">Positron (Minimal)</option>
-                <option value="dark-matter">Dark Matter (Koyu)</option>
+                <option value="dark-matter">Dark Matter (Dark)</option>
             </select>
         </div>
     </div>
@@ -116,38 +116,38 @@
         <aside class="map-sidebar">
             <form id="geocodeForm">
                 <div class="form-group">
-                    <label class="form-label" for="addressInput">Adres veya Etkinlik Mekanı</label>
+                    <label class="form-label" for="addressInput">Address or Event Venue</label>
                     <input
                         type="text"
                         id="addressInput"
                         class="form-control"
-                        placeholder="Örn: Beyazıt Meydanı, Fatih, İstanbul"
-                        value="Beyazıt Meydanı, Fatih, İstanbul"
+                        placeholder="e.g., Beyazit Square, Fatih, Istanbul"
+                        value="Beyazit Square, Fatih, Istanbul"
                         required
                     >
                 </div>
                 <button type="submit" id="searchBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">
-                    <span>Konumu Haritada Bul</span>
+                    <span>Locate on Map</span>
                 </button>
             </form>
 
             <!-- Quick Campus Presets -->
             <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-cream);">
                 <div style="font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ink-secondary); margin-bottom: 10px;">
-                    Hızlı Yerleşke Konumları
+                    Quick Campus Locations
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <button type="button" class="preset-btn" data-query="İstanbul Üniversitesi Beyazıt Yerleşkesi, Fatih, İstanbul">Beyazıt Merkez Yerleşkesi</button>
-                    <button type="button" class="preset-btn" data-query="İstanbul Tıp Fakültesi, Çapa, Fatih, İstanbul">Çapa — İstanbul Tıp Fakültesi</button>
-                    <button type="button" class="preset-btn" data-query="İstanbul Üniversitesi Laleli, Fatih, İstanbul">Laleli — Fen & Edebiyat</button>
-                    <button type="button" class="preset-btn" data-query="Taksim Meydanı, Beyoğlu, İstanbul">Taksim Meydanı (Örnek Etkinlik)</button>
+                    <button type="button" class="preset-btn" data-query="Istanbul University Beyazit Campus, Fatih, Istanbul">Beyazit Main Campus</button>
+                    <button type="button" class="preset-btn" data-query="Istanbul Faculty of Medicine, Capa, Fatih, Istanbul">Capa — Istanbul Faculty of Medicine</button>
+                    <button type="button" class="preset-btn" data-query="Istanbul University Laleli, Fatih, Istanbul">Laleli — Science &amp; Letters</button>
+                    <button type="button" class="preset-btn" data-query="Taksim Square, Beyoglu, Istanbul">Taksim Square (Sample Event)</button>
                 </div>
             </div>
 
             <!-- Live Geocoding Result Inspector -->
             <div id="geocodeResultBox" class="result-box">
-                <div style="font-weight: 700; color: var(--iu-navy); margin-bottom: 4px;" id="resTitle">Beyazıt Meydanı</div>
-                <div style="color: var(--ink-charcoal);" id="resFormatted">Konum bilgisi yükleniyor...</div>
+                <div style="font-weight: 700; color: var(--iu-navy); margin-bottom: 4px;" id="resTitle">Beyazit Square</div>
+                <div style="color: var(--ink-charcoal);" id="resFormatted">Loading location details...</div>
                 <div id="resMeta" style="margin-top: 8px;"></div>
             </div>
         </aside>
@@ -194,17 +194,17 @@
             if (!query || !query.trim()) return;
 
             searchBtn.disabled = true;
-            searchBtn.textContent = 'Aranıyor...';
+            searchBtn.textContent = 'Searching...';
 
             try {
-                const resp = await fetch('/api/locations/geocode?text=' + encodeURIComponent(query.trim()) + '&lang=tr', {
+                const resp = await fetch('/api/locations/geocode?text=' + encodeURIComponent(query.trim()) + '&lang=en', {
                     headers: { 'Accept': 'application/json' }
                 });
                 const data = await resp.json();
 
                 if (!resp.ok || !data.available || data.lat === null || data.lon === null) {
-                    resTitle.textContent = 'Sonuç Bulunamadı';
-                    resFormatted.textContent = data.error_message || 'Bu adres için koordinat bulunamadı.';
+                    resTitle.textContent = 'No Results Found';
+                    resFormatted.textContent = data.error_message || 'No coordinates could be found for this address.';
                     resMeta.innerHTML = '';
                     return;
                 }
@@ -217,18 +217,18 @@
                 ).openPopup();
 
                 resTitle.textContent = data.name || data.city || query;
-                resFormatted.textContent = data.formatted || 'Adres çözümlendi.';
+                resFormatted.textContent = data.formatted || 'Address resolved.';
                 resMeta.innerHTML =
                     '<span class="coord-chip">Lat: ' + Number(data.lat).toFixed(6) + '</span> ' +
                     '<span class="coord-chip">Lon: ' + Number(data.lon).toFixed(6) + '</span>' +
-                    (data.confidence !== null ? ' <span class="coord-chip">Güven: ' + Math.round(data.confidence * 100) + '%</span>' : '');
+                    (data.confidence !== null ? ' <span class="coord-chip">Confidence: ' + Math.round(data.confidence * 100) + '%</span>' : '');
             } catch (err) {
-                resTitle.textContent = 'Bağlantı Hatası';
-                resFormatted.textContent = 'Konum servisine şu anda ulaşılamıyor.';
+                resTitle.textContent = 'Connection Error';
+                resFormatted.textContent = 'The location service is currently unreachable.';
                 resMeta.innerHTML = '';
             } finally {
                 searchBtn.disabled = false;
-                searchBtn.textContent = 'Konumu Haritada Bul';
+                searchBtn.textContent = 'Locate on Map';
             }
         }
 

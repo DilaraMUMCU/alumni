@@ -65,12 +65,12 @@ class ProfileController extends Controller
             'linkedin_url'    => ['nullable', 'url', 'max:255'],
             'skills'          => ['nullable', 'string', 'max:500'],
         ], [
-            'name.required'       => 'Ad Soyad alanı zorunludur.',
-            'email.required'      => 'E-posta adresi zorunludur.',
-            'email.email'         => 'Geçerli bir e-posta adresi giriniz.',
-            'email.unique'        => 'Bu e-posta adresi başka bir hesap tarafından kullanılmaktadır.',
-            'department.required' => 'Fakülte / Bölüm bilgisi zorunludur.',
-            'linkedin_url.url'    => 'Geçerli bir LinkedIn bağlantısı (https://...) giriniz.',
+            'name.required'       => 'Full name is required.',
+            'email.required'      => 'Email address is required.',
+            'email.email'         => 'Please enter a valid email address.',
+            'email.unique'        => 'This email address is already in use by another account.',
+            'department.required' => 'Faculty / Department is required.',
+            'linkedin_url.url'    => 'Please enter a valid LinkedIn profile URL (https://...).',
         ]);
 
         // Never allow client-side role mutation from profile settings
@@ -94,7 +94,7 @@ class ProfileController extends Controller
         }
 
         return redirect('/profile/settings')
-            ->with('success', 'Profil ayarlarınız başarıyla güncellendi.');
+            ->with('success', 'Your profile settings have been updated successfully.');
     }
 
     /**
@@ -114,10 +114,10 @@ class ProfileController extends Controller
         }
 
         $validated = $request->validate($rules, [
-            'current_password.required' => 'Mevcut şifrenizi girmeniz gerekmektedir.',
-            'password.required'         => 'Yeni şifre alanı zorunludur.',
-            'password.min'              => 'Yeni şifreniz en az 8 karakter olmalıdır.',
-            'password.confirmed'        => 'Yeni şifre ve şifre tekrarı birbiriyle eşleşmiyor.',
+            'current_password.required' => 'Please enter your current password.',
+            'password.required'         => 'New password is required.',
+            'password.min'              => 'Your new password must be at least 8 characters long.',
+            'password.confirmed'        => 'New password and password confirmation do not match.',
         ]);
 
         if (!empty($user->password) && !Hash::check($validated['current_password'], $user->password)) {
@@ -128,7 +128,7 @@ class ProfileController extends Controller
                 ], 422);
             }
 
-            return back()->with('error', 'Girdiğiniz mevcut şifre hatalı.');
+            return back()->with('error', 'The current password you entered is incorrect.');
         }
 
         $user->password = Hash::make($validated['password']);
@@ -142,7 +142,7 @@ class ProfileController extends Controller
         }
 
         return redirect('/profile/settings')
-            ->with('success', 'Hesap şifreniz güvenli bir şekilde güncellendi.');
+            ->with('success', 'Your account password has been updated securely.');
     }
 
     /**
@@ -153,10 +153,10 @@ class ProfileController extends Controller
         $request->validate([
             'avatar' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
         ], [
-            'avatar.required' => 'Lütfen yüklemek istediğiniz bir profil fotoğrafı seçiniz.',
-            'avatar.image'    => 'Seçilen dosya geçerli bir görsel olmalıdır.',
-            'avatar.mimes'    => 'Desteklenen görsel formatları: JPG, JPEG, PNG, WEBP veya GIF.',
-            'avatar.max'      => 'Profil fotoğrafı boyutu en fazla 5 MB olabilir.',
+            'avatar.required' => 'Please select a profile photo to upload.',
+            'avatar.image'    => 'The selected file must be a valid image.',
+            'avatar.mimes'    => 'Supported image formats: JPG, JPEG, PNG, WEBP, or GIF.',
+            'avatar.max'      => 'Profile photo size must not exceed 5 MB.',
         ]);
 
         /** @var \App\Models\User $user */
@@ -167,19 +167,19 @@ class ProfileController extends Controller
             return response()->json([
                 'success' => (bool) ($result['uploaded'] ?? false),
                 'message' => ($result['uploaded'] ?? false)
-                    ? 'Profil fotoğrafınız Cloudinary üzerine başarıyla yüklendi.'
-                    : 'Görsel yüklenemedi: ' . ($result['error'] ?? 'Bilinmeyen hata'),
+                    ? 'Your profile photo has been uploaded to Cloudinary successfully.'
+                    : 'Failed to upload image: ' . ($result['error'] ?? 'Unknown error'),
                 'data'    => $result,
             ], ($result['uploaded'] ?? false) ? 200 : 422);
         }
 
         if (!($result['uploaded'] ?? false)) {
             return redirect('/profile/settings')
-                ->with('error', 'Profil fotoğrafı yüklenemedi: ' . ($result['error'] ?? 'Lütfen Cloudinary ayarlarını kontrol ediniz.'));
+                ->with('error', 'Failed to upload profile photo: ' . ($result['error'] ?? 'Please check your Cloudinary configuration.'));
         }
 
         return redirect('/profile/settings')
-            ->with('success', 'Profil fotoğrafınız Cloudinary üzerinden başarıyla güncellendi.');
+            ->with('success', 'Your profile photo has been updated via Cloudinary.');
     }
 
     /**
@@ -194,12 +194,12 @@ class ProfileController extends Controller
         if ($request->wantsJson() || $request->isJson()) {
             return response()->json([
                 'success' => (bool) ($result['deleted'] ?? false),
-                'message' => 'Profil fotoğrafınız kaldırıldı.',
+                'message' => 'Your profile photo has been removed.',
                 'data'    => $result,
             ]);
         }
 
         return redirect('/profile/settings')
-            ->with('success', 'Profil fotoğrafınız başarıyla kaldırıldı.');
+            ->with('success', 'Your profile photo has been removed successfully.');
     }
 }
