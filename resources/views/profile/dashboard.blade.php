@@ -55,7 +55,7 @@
         <div class="card" style="padding: 26px 30px; border-left: 4px solid var(--iu-gold); background: var(--canvas-tint); margin-bottom: 24px;">
             <h2 style="font-size: 18px; color: var(--iu-navy); margin-bottom: 6px;">Verification Pending</h2>
             <p style="font-size: 13.5px; color: var(--ink-charcoal); margin: 0 0 14px 0;">
-                Your account is currently in <strong>Unverified (unverified)</strong> status. Until verification is complete, you can update your profile details and browse job postings and announcements.
+                Your account is currently awaiting approval. Once verified, you will have full access to all portal features.
             </p>
             <a href="/profile/settings" class="btn btn-primary btn-sm">Complete My Profile</a>
         </div>

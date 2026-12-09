@@ -10,6 +10,7 @@
     $uTitle = is_array($user) ? ($user['job_title'] ?? '') : ($user->job_title ?? '');
     $uCompany = is_array($user) ? ($user['current_company'] ?? '') : ($user->current_company ?? '');
     $uLinkedIn = is_array($user) ? ($user['linkedin_url'] ?? '') : ($user->linkedin_url ?? '');
+    $uAvatar = is_array($user) ? ($user['avatar_url'] ?? '') : ($user->avatar_url ?? '');
     $uSkills = is_array($user) ? ($user['skills'] ?? []) : ($user->skills ?? []);
     if (is_string($uSkills)) {
         $uSkills = array_filter(array_map('trim', explode(',', $uSkills)));
@@ -113,27 +114,6 @@
 @section('content')
 <div class="container profile-container">
 
-    <!-- Top Breadcrumb / Navigation -->
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
-        <a href="/users" class="btn btn-secondary btn-sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span>Back to Alumni Directory</span>
-        </a>
-
-        <div style="display: flex; gap: 8px;">
-            <a href="/users/{{ $uId }}/edit" class="btn btn-secondary btn-sm">
-                Edit Profile
-            </a>
-            <form action="/users/{{ $uId }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this profile?');">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger btn-sm">
-                    Delete
-                </button>
-            </form>
-        </div>
-    </div>
-
     <!-- Main Profile Card -->
     <div class="profile-hero-card">
 
@@ -145,17 +125,21 @@
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
                 <div>
-                    <strong>Verification Pending (Unverified):</strong>
-                    This account was created during initial registration and has not yet completed verification. Role-based actions such as applying for jobs or creating events are restricted until verification is approved.
+                    <strong>Verification Pending:</strong>
+                    Your account is currently awaiting approval. Once verified, you will have full access to all portal features.
                 </div>
             </div>
         @endif
 
         <!-- Header -->
         <div class="profile-header-flex">
-            <div class="profile-avatar-large">
-                {{ mb_substr($uName, 0, 1) }}
-            </div>
+            @if (!empty($uAvatar))
+                <img src="{{ $uAvatar }}" alt="{{ $uName }}" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #FFFFFF; box-shadow: 0 8px 24px rgba(11, 27, 61, 0.2); flex-shrink: 0;">
+            @else
+                <div class="profile-avatar-large">
+                    {{ mb_substr($uName, 0, 1) }}
+                </div>
+            @endif
 
             <div style="flex: 1; min-width: 240px;">
                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
@@ -165,7 +149,6 @@
                     <span class="badge-pill {{ \App\Models\User::formatRoleBadgeClass($uRole) }}">
                         {{ \App\Models\User::formatRoleLabel($uRole) }}
                     </span>
-                    <span class="badge-pill badge-neutral" style="font-size: 11px;">#{{ $uId }}</span>
                 </div>
 
                 <div style="font-size: 16px; font-weight: 600; color: var(--iu-crimson); margin-bottom: 4px;">
@@ -233,12 +216,36 @@
             </div>
         @endif
 
-        <!-- Footer / Timestamps -->
+        <!-- Footer / Timestamps & Actions -->
         <div class="profile-actions-bar">
             <div style="font-size: 12px; color: var(--ink-muted);">
-                Registration Date: {{ $uCreated ? \Carbon\Carbon::parse($uCreated)->format('d.m.Y H:i') : 'Registered' }}
+                Member Since: {{ $uCreated ? \Carbon\Carbon::parse($uCreated)->format('d.m.Y') : 'Registered' }}
             </div>
-            <a href="/users" class="btn btn-secondary btn-sm">Back to Directory</a>
+
+            @auth
+                @if (auth()->user()->isAdmin())
+                    <div style="display: flex; gap: 8px;">
+                        <a href="/users/{{ $uId }}/edit" class="btn btn-secondary btn-sm">
+                            Edit Profile
+                        </a>
+                        @if ((string) auth()->id() !== (string) $uId)
+                            <form action="/users/{{ $uId }}" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to permanently delete this profile?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                @elseif ((string) auth()->id() === (string) $uId)
+                    <div style="display: flex; gap: 8px;">
+                        <a href="/profile/settings" class="btn btn-secondary btn-sm">
+                            Edit Profile
+                        </a>
+                    </div>
+                @endif
+            @endauth
         </div>
 
     </div>
